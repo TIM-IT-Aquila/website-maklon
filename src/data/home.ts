@@ -20,14 +20,14 @@ export const homeHeroSlides = [
     titleMain: "Siap Dikemas & Kirim",
     titleAccent: "Langsung Distribusi",
     description:
-      "Produk jadi dengan kemasan rapi dan legal — siap dikirim ke seluruh Indonesia tanpa repot urusan logistik.",
+      "Produk jadi dengan kemasan rapi dan legal siap dikirim ke seluruh Indonesia tanpa repot urusan logistik.",
   },
   {
     image: heroImages.gudangbahanbaku,
     titleMain: "Riset & Inovasi",
     titleAccent: "500+ Formula Siap Pakai",
     description:
-      "Pilih dari ratusan formula teruji atau kustomisasi sesuai kebutuhan — dari konsultasi hingga produk siap jual.",
+      "Pilih dari ratusan formula teruji atau kustomisasi sesuai kebutuhan dari konsultasi hingga produk siap jual.",
   },
 ] as const;
 
