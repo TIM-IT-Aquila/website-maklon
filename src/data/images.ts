@@ -82,7 +82,7 @@ export const certificationImages = {
   halal: "/assets/sertifikat/HALALL.png",
   cpkb: "/assets/sertifikat/CKPB-NEW.png",
   iso: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=600&q=80",
-  hki: "/assets/sertifikat/HAKI.jpg",
+  hki: "/assets/sertifikat/HAKI.png",
 };
 
 // --- ABOUT / COMPANY (4:3) ---
