@@ -11,20 +11,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # setup-node@v5
         with:
           node-version: 24.22.3
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # setup-bun@v2
         with:
           bun-version: 1.5.0
       - run: bun install --frozen-lockfile
+      - run: bun audit --audit-level=high
       - run: bun run format:check
       - run: bun run check
-      - run: bun run build
-      - run: bun run test
+      - name: Check nonproduction output
+        run: bun run build && bun run test
+      - name: Check production output
+        env:
+          SITE_ENV: production
+        run: bun run build && bun run test
       - run: docker compose config --quiet
-      - run: docker build -t website-maklon:ci .
+      - run: docker build --build-arg SITE_ENV=production -t website-maklon:ci .
       - name: Test Nginx
         run: |
           docker run --rm -d --name maklon-ci -p 127.0.0.1:8080:80 website-maklon:ci

@@ -12,9 +12,9 @@ export const odmServiceOptions = [
       "Luncurkan brand kosmetik Anda tanpa harus memulai dari nol. Pilih produk yang telah dikembangkan oleh tim R&D kami, kemudian sesuaikan dengan identitas merek dan desain kemasan Anda.",
     highlights: [
       "Produk siap diproduksi",
-      "Waktu launching lebih cepat",
+      "Pilihan desain kemasan",
       "Formula telah melalui proses pengembangan",
-      "Investasi awal lebih efisien",
+      "Penyesuaian identitas merek",
     ],
   },
   {
@@ -25,7 +25,7 @@ export const odmServiceOptions = [
     highlights: [
       "Formula lebih personal",
       "Diferensiasi produk lebih kuat",
-      "Pengembangan lebih efisien dibanding formulasi baru",
+      "Pilihan penyesuaian bahan aktif",
       "Didampingi oleh tim R&D",
     ],
   },
@@ -79,7 +79,7 @@ export const oemOdmFaqs = [
   },
   {
     q: "Apakah tim Anda membantu pengurusan BPOM dan Halal?",
-    a: "Ya. Layanan kami termasuk pendaftaran BPOM dan Halal sehingga produk Anda dapat dipasarkan secara legal sesuai ketentuan yang berlaku.",
+    a: "Konsultasikan kebutuhan dokumen BPOM dan halal untuk produk Anda serta cakupan pendampingannya.",
   },
   {
     q: "Bagaimana cara memulai kerja sama?",
@@ -103,11 +103,11 @@ export const manufacturingOptions = [
   },
   {
     label: "ODM",
-    title: "Produk siap untuk brand Anda.",
+    title: "Pengembangan dari konsep yang tersedia.",
     points: [
-      "Menyediakan konsep produk yang siap jual sehingga bisa cepat dipasarkan.",
-      "Cocok bagi brand yang ingin memulai dengan lebih cepat menggunakan konsep produk yang tersedia.",
-      "Proses lebih efisien dengan opsi modifikasi sesuai kebutuhan.",
+      "Pilih konsep produk yang sesuai dengan target pasar.",
+      "Sesuaikan identitas merek dan desain kemasan.",
+      "Diskusikan pilihan modifikasi formula.",
     ],
   },
 ];

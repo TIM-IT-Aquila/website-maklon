@@ -1,6 +1,7 @@
-import { siteConfig } from "../data/site";
+import { production } from "../data/publication";
+import { absoluteUrl } from "../lib/seo";
 
 export function GET() {
-  const sitemap = new URL("/sitemap-index.xml", siteConfig.siteUrl);
-  return new Response(`User-agent: *\nAllow: /\n\nSitemap: ${sitemap}\n`);
+  const sitemap = production ? `Sitemap: ${absoluteUrl("/sitemap-index.xml")}\n` : "";
+  return new Response(`User-agent: *\nAllow: /\n${sitemap}`);
 }

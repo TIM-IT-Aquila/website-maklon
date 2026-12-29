@@ -1,7 +1,5 @@
-import babycare from "../assets/kategori/babycare.png";
-import bodycare from "../assets/kategori/bodycare.png";
-import haircare from "../assets/kategori/haircare.png";
-import { skincareCategory } from "./images";
+import { factoryProduction, babycare, bodycare, haircare, skincareCategory } from "./images";
+export const servicesHero = { image: factoryProduction, alt: "Area produksi maklon skincare" };
 export const services = [
   {
     title: "Maklon Skincare",

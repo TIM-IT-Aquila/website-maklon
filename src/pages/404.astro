@@ -1,0 +1,16 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Container from "../components/ui/Container.astro";
+---
+
+<MainLayout title="Halaman tidak ditemukan" showGlobalCta={false} notFound>
+  <main id="konten" tabindex="-1">
+    <Container class="py-24 text-center">
+      <p class="font-bold text-ink">404</p>
+      <h1 class="my-6 text-4xl font-bold">Halaman tidak ditemukan</h1>
+      <a class="text-ink underline" href="/">
+        Kembali ke beranda
+      </a>
+    </Container>
+  </main>
+</MainLayout>

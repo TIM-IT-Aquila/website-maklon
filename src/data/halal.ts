@@ -6,7 +6,7 @@ export const halalHero = {
 
 export const halalBadges = ["BPJPH", "SJPH", "SIHALAL"] as const;
 
-export const halalGuarantees = [
+export const halalTopics = [
   {
     icon: "lucide:leaf",
     title: "Pemeriksaan Bahan Baku",
@@ -45,7 +45,7 @@ export const halalFaqs = [
   },
   {
     q: "Apa saja yang diaudit dalam sertifikasi halal?",
-    a: "Audit meliputi bahan baku, proses produksi, peralatan, penyimpanan, transportasi, dan Sistem Jaminan Produk Halal (SJPH) di fasilitas produksi.",
+    a: "Tanyakan persyaratan audit bahan, fasilitas, penyimpanan, dan proses produksi kepada lembaga terkait.",
   },
 ];
 

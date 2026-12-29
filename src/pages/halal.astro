@@ -6,15 +6,14 @@ import ConsultationDialog from "../components/ui/ConsultationDialog.astro";
 import PageHero from "../components/ui/PageHero.astro";
 import SectionHeader from "../components/ui/SectionHeader.astro";
 import { siteConfig } from "../data/site";
-import { halalGuarantees, halalFaqs, halalWaMessage, halalHero, halalBadges } from "../data/halal";
+import { halalTopics, halalFaqs, halalWaMessage, halalHero, halalBadges } from "../data/halal";
 import { createWhatsappLink } from "../lib/whatsapp";
 import MainLayout from "../layouts/MainLayout.astro";
-
-import { createHalalConsultMessage } from "../lib/halal";
 ---
 
 <MainLayout
-  title="Sertifikasi Halal"
+  socialImage="formulation"
+  title="Persiapan Sertifikasi Halal"
   description="Konsultasi persiapan sertifikasi halal untuk skincare, dari bahan baku hingga dokumen pengajuan."
 >
   <main id="konten" tabindex="-1" class="overflow-hidden">
@@ -47,7 +46,7 @@ import { createHalalConsultMessage } from "../lib/halal";
           <SectionHeader label="Persiapan Halal" title="Tiga Hal yang Perlu Disiapkan" />
 
           <div class="mt-10 grid gap-4 md:grid-cols-3">
-            {halalGuarantees.map((item) => (
+            {halalTopics.map((item) => (
               <button
                 type="button"
                 class="reveal-up group card border border-primary/10 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-md"
@@ -57,7 +56,7 @@ import { createHalalConsultMessage } from "../lib/halal";
                 data-detail={item.detail}
                 data-link={createWhatsappLink(
                   siteConfig.whatsappNumber,
-                  createHalalConsultMessage(halalWaMessage, item.title),
+                  `${halalWaMessage}\n\nTopik: ${item.title}`,
                 )}
               >
                 <span class="card-body gap-3 p-6">

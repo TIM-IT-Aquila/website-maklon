@@ -1,4 +1,6 @@
-# Hasil audit dan validasi lokal
+# Arsip validasi tahap pertama
+
+Kondisi pada `d4e7fdb`. Lihat [hasil tahap kedua](REFINEMENT.md) untuk keadaan terbaru.
 
 Dibandingkan dengan `1596a46` pada 29 Desember 2026. Lihat [baseline](BASELINE.md), [inventaris lengkap](INVENTORY.md), [keputusan konten](DECISIONS.md) dan [prosedur reproduksi](../../README.md#validasi).
 

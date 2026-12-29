@@ -1,3 +1,6 @@
+import babycare from "../assets/kategori/babycare.png";
+import bodycare from "../assets/kategori/bodycare.png";
+import haircare from "../assets/kategori/haircare.png";
 import desainLegalitas from "../assets/desain legalitas.jpg";
 import areaPengemasan from "../assets/hero-home/areapengemasan.jpg";
 import factoryProduction from "../assets/hero-home/factoryproduction.jpg";
@@ -12,18 +15,14 @@ import ruangSampling from "../assets/hero-home/ruangsampling.jpg";
 import skincareProduction from "../assets/hero-home/skincareproduction.jpg";
 import skincareCategory from "../assets/kategori/skincare.png";
 import konsultasiKonsep from "../assets/konsultasi konsep.jpg";
-import portofolio1 from "../assets/portofolio/portofolio1.png";
-import portofolio2 from "../assets/portofolio/portofolio2.png";
-import portofolio3 from "../assets/portofolio/portofolio3.png";
-import portofolio4 from "../assets/portofolio/portofolio4.jpg";
 import resetFormulasi from "../assets/reset formulasi.jpg";
 export const factoryImages = {
-  laboratium: laboratorium,
-  ruangqc: ruangQC,
-  liniproduksi: liniProduksi,
-  areapengemasan: areaPengemasan,
-  ruangsampling: ruangSampling,
-  gudangbahanbaku: gudangBahanBaku,
+  laboratory: laboratorium,
+  qualityControl: ruangQC,
+  productionLineArea: liniProduksi,
+  packaging: areaPengemasan,
+  sampling: ruangSampling,
+  warehouse: gudangBahanBaku,
   labResearch: researchLab,
   productionLine: factoryProduction,
   lab,
@@ -32,7 +31,7 @@ export const factoryImages = {
 export const blogImages = {
   skincareGuide: skincareCategory,
   maklonBenefit: factoryProduction,
-  prosesMaklon: factoryImages.liniproduksi,
+  prosesMaklon: factoryImages.productionLineArea,
   sertifikasi: desainLegalitas,
   tipsMaklon: konsultasiKonsep,
   trenSkincare: skincareCategory,
@@ -40,12 +39,15 @@ export const blogImages = {
   edukasi: researchLab,
 };
 
-// --- PORTOFOLIO / BRAND (4:3) ---
-export const portfolioImages = {
-  skincareBrand: portofolio1,
-  bodycareBrand: portofolio2,
-  babycareBrand: portofolio3,
-  haircareBrand: portofolio4,
-};
-
 export { factoryProduction, legalDocuments, researchLab, skincareCategory, skincareProduction };
+
+// All social sources can be cropped to 1200 x 630 without enlarging.
+export const socialImages = {
+  skincare: skincareCategory,
+  bodycare,
+  haircare,
+  babycare,
+  formulation: resetFormulasi,
+  packaging: factoryImages.packaging,
+};
+export { babycare, bodycare, haircare };

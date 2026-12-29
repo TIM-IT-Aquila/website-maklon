@@ -1,11 +1,12 @@
+import { minimumOrder } from "./site";
 export const faqs = [
   {
     q: "Apa itu maklon?",
     a: "Maklon (Manufacturing On Order) adalah jasa produksi produk atas pesanan brand owner. Kami membantu Anda membuat produk dari nol hingga siap jual dengan brand Anda sendiri.",
   },
   {
-    q: "Berapa minimal MOQ (Minimum Order Quantity)?",
-    a: "Jumlah pesanan minimum bergantung pada jenis produk dan kemasan. Hubungi tim kami untuk memastikan MOQ yang sesuai.",
+    q: "Berapa jumlah minimum pemesanan (MOQ)?",
+    a: `Jumlah minimum pemesanan adalah ${minimumOrder}.`,
   },
   {
     q: "Apakah bisa bantu pengurusan BPOM?",

@@ -6,12 +6,12 @@ import PageHero from "../components/ui/PageHero.astro";
 import SectionHeader from "../components/ui/SectionHeader.astro";
 import { siteConfig } from "../data/site";
 import { rdTestingFlow, rdLabFaqs, rdHero } from "../data/research-development";
-import { createRdConsultMessage } from "../lib/rd-lab";
 import { createWhatsappLink } from "../lib/whatsapp";
 import MainLayout from "../layouts/MainLayout.astro";
 ---
 
 <MainLayout
+  socialImage="formulation"
   title="Research & Development"
   description="Kenali proses riset formula dan pilihan pengujian laboratorium untuk produk skincare."
 >
@@ -21,7 +21,7 @@ import MainLayout from "../layouts/MainLayout.astro";
         image={rdHero.image}
         alt={rdHero.alt}
         titleMain="Riset & Formulasi"
-        titleAccent="Tim Ahli"
+        titleAccent="Produk Skincare"
       >
         <p slot="description" class="mt-3 max-w-lg text-sm leading-relaxed text-white md:text-base">
           Diskusikan pemilihan bahan aktif, pengembangan formula, dan pengujian yang sesuai untuk
@@ -44,7 +44,7 @@ import MainLayout from "../layouts/MainLayout.astro";
                 data-detail={flow.detail}
                 data-link={createWhatsappLink(
                   siteConfig.whatsappNumber,
-                  createRdConsultMessage(flow.title),
+                  `Halo, saya ingin konsultasi pengembangan produk skincare terkait ${flow.title}.`,
                 )}
               >
                 <span class="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-sm font-bold text-white">

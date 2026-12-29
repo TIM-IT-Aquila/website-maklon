@@ -1,4 +1,5 @@
 export function initHero(root: HTMLElement) {
+  if (root.hasAttribute("data-ready")) return;
   const slides = root.querySelectorAll<HTMLElement>("[data-slide]");
   const controls = root.querySelectorAll<HTMLButtonElement>("[data-slide-control]");
   controls.forEach((button, index) => {
@@ -10,4 +11,5 @@ export function initHero(root: HTMLElement) {
       controls.forEach((control, i) => control.setAttribute("aria-pressed", String(index === i)));
     });
   });
+  root.setAttribute("data-ready", "");
 }

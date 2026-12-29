@@ -9,6 +9,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 ---
 
 <MainLayout
+  socialImage="haircare"
   title="Produk Maklon"
   description="Pilihan produk skincare, body care, hair care, dan kategori lainnya yang dapat dikembangkan bersama kami."
 >
@@ -26,13 +27,13 @@ import MainLayout from "../layouts/MainLayout.astro";
 
         <nav class="mx-auto mt-10 max-w-6xl overflow-x-auto pb-3" aria-label="Kategori produk">
           <div class="flex w-max snap-x snap-mandatory gap-2 px-1">
-            {productCategories.map((category, categoryIndex) => (
+            {productCategories.map((category) => (
               <button
                 type="button"
                 class="inline-flex shrink-0 snap-start items-center gap-2 rounded-full border border-base-200 bg-white px-4 py-2.5 text-sm font-bold transition hover:bg-ink hover:text-white aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
                 aria-controls={`category-${category.id}`}
                 data-product-category-button={category.id}
-                aria-pressed={categoryIndex === 0 ? "true" : "false"}
+                aria-pressed="false"
               >
                 {category.title}
               </button>
@@ -41,14 +42,13 @@ import MainLayout from "../layouts/MainLayout.astro";
         </nav>
 
         <div class="mx-auto mt-6 max-w-6xl">
-          {productCategories.map((category, categoryIndex) => (
+          {productCategories.map((category) => (
             <section
-              class:list={[categoryIndex !== 0 && "hidden"]}
               id={`category-${category.id}`}
               data-product-category-panel={category.id}
               aria-label={category.title}
             >
-              <h2 class="sr-only">{category.title}</h2>
+              <h2 class="text-2xl font-bold">{category.title}</h2>
               <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {category.groups.map((group) => (
                   <div class="group relative rounded-3xl">
@@ -61,7 +61,8 @@ import MainLayout from "../layouts/MainLayout.astro";
                     >
                       {group.image ? (
                         <Image
-                          widths={[320, 480, 768]}
+                          widths={[320, 480, 640]}
+                          quality={65}
                           sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
                           src={group.image}
                           alt={group.title}
@@ -70,10 +71,10 @@ import MainLayout from "../layouts/MainLayout.astro";
                         />
                       ) : (
                         <span
-                          class="flex h-80 items-center justify-center bg-base-200/55 text-base-content/75 md:h-96"
+                          class="flex h-80 items-center justify-center bg-gradient-to-br from-base-200 to-primary/25 text-ink md:h-96"
                           aria-hidden="true"
                         >
-                          <Icon name="lucide:image-off" size={32} />
+                          <Icon name={group.icon} size={126} />
                         </span>
                       )}
                       <span class="absolute left-4 top-4 rounded-xl bg-white/95 px-3 py-2 text-sm font-black text-base-content shadow-sm backdrop-blur-sm">
@@ -151,20 +152,14 @@ import MainLayout from "../layouts/MainLayout.astro";
 </script>
 
 <style>
-  @media (scripting: none) {
-    [data-product-catalog] nav,
+  [data-product-catalog]:not([data-ready]) {
+    nav,
     [data-product-group] {
       display: none;
     }
     [data-product-category-panel] {
       display: block;
       margin-top: 2rem;
-    }
-    [data-product-category-panel] h2 {
-      position: static;
-      width: auto;
-      height: auto;
-      font-size: 1.5rem;
     }
     [data-product-overlay] {
       position: static;

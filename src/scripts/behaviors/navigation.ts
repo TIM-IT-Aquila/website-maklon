@@ -1,4 +1,5 @@
 export function initNavigation(root: HTMLElement) {
+  if (root.hasAttribute("data-ready")) return;
   const toggle = root.querySelector<HTMLButtonElement>("#mobile-menu-btn")!;
   const menu = root.querySelector<HTMLElement>("nav")!;
   const desktop = matchMedia("(min-width: 64rem)");
@@ -11,6 +12,7 @@ export function initNavigation(root: HTMLElement) {
   }
 
   toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  root.querySelector<HTMLElement>("[data-menu-fallback]")!.hidden = true;
   toggle.hidden = false;
   desktop.addEventListener("change", () => setMenu(false));
   root.addEventListener("keydown", (event) => {
@@ -37,4 +39,5 @@ export function initNavigation(root: HTMLElement) {
     )
       setMenu(false);
   });
+  root.setAttribute("data-ready", "");
 }

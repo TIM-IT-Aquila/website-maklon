@@ -1,4 +1,5 @@
 export function initConsultationDialog(root: HTMLElement) {
+  if (root.hasAttribute("data-ready")) return;
   const dialog = root.querySelector<HTMLDialogElement>("[data-consult-dialog]")!;
   const title = dialog.querySelector("h2")!;
   const description = dialog.querySelector("p")!;
@@ -14,4 +15,5 @@ export function initConsultationDialog(root: HTMLElement) {
       dialog.showModal();
     });
   });
+  root.setAttribute("data-ready", "");
 }

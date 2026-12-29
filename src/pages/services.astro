@@ -7,20 +7,20 @@ import SectionHeader from "../components/ui/SectionHeader.astro";
 import WAButton from "../components/ui/WAButton.astro";
 import { serviceLinks } from "../data/nav";
 import { processSteps } from "../data/process";
-import { layananHero } from "../data/layanan-page";
-import { services } from "../data/services";
+import { services, servicesHero } from "../data/services";
 import MainLayout from "../layouts/MainLayout.astro";
 ---
 
 <MainLayout
+  socialImage="bodycare"
   title="Layanan Maklon Skincare"
   description="Layanan maklon skincare, bodycare, haircare, dan baby care dari riset formula hingga produk siap distribusi."
 >
   <main id="konten" tabindex="-1" class="overflow-x-hidden">
     <PageHero
       id="layanan"
-      image={layananHero.image}
-      alt={layananHero.alt}
+      image={servicesHero.image}
+      alt={servicesHero.alt}
       titleMain="Layanan Maklon"
       titleAccent="Dari Ide hingga Siap Jual"
     >

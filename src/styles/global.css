@@ -37,22 +37,6 @@
   --font-small: "Josefin Slab", serif;
 }
 
-:root {
-  --page-section-space: 3rem;
-}
-
-@media (min-width: 768px) {
-  :root {
-    --page-section-space: 4rem;
-  }
-}
-
-/* Ritme vertikal konsisten untuk section utama yang berurutan.
-   Hero dan section pembuka mempertahankan proporsi desainnya sendiri. */
-main > section + section {
-  padding-block: var(--page-section-space);
-}
-
 body {
   font-family: var(--font-body), sans-serif;
 }
@@ -86,4 +70,33 @@ html {
     animation: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+@font-face {
+  font-family: "Arsenal";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/arsenal-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Karla";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/karla-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Josefin Slab";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("/fonts/josefin-slab-latin-wght-normal.woff2") format("woff2");
+}
+
+.dot-pattern {
+  background-image: radial-gradient(circle, white 1px, transparent 1px);
+  background-size: 34px 34px;
 }

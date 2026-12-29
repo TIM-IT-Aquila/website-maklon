@@ -34,8 +34,7 @@ type ProductGroup = {
   title: string;
   items: string[];
   subgroups?: ProductSubgroup[];
-  image?: ImageMetadata;
-};
+} & ({ image: ImageMetadata; icon?: never } | { icon: string; image?: never });
 
 export const productCategories: { id: string; title: string; groups: ProductGroup[] }[] = [
   {
@@ -212,7 +211,7 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
     title: "Oral Care Collection",
     groups: [
       {
-        title: "Produk",
+        title: "Perawatan Gigi dan Mulut",
         image: oralCareCollection,
         items: ["Toothpaste (Odol)", "Mouthwash", "Mouth Spray"],
       },
@@ -288,7 +287,7 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
     title: "Fragrance Collection",
     groups: [
       {
-        title: "Produk",
+        title: "Parfum dan Wewangian",
         image: fragranceCollection,
         items: [
           "Cologne",
@@ -303,7 +302,9 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
   {
     id: "spa-wellness",
     title: "Spa & Wellness",
-    groups: [{ title: "Produk", items: ["Massage Oil", "Massage Cream"] }],
+    groups: [
+      { title: "Perawatan Spa", icon: "local:spa", items: ["Massage Oil", "Massage Cream"] },
+    ],
   },
   {
     id: "makeup",
@@ -311,6 +312,7 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
     groups: [
       {
         title: "Makeup",
+        icon: "local:makeup",
         items: ["Makeup Primer", "Setting Spray", "Loose Powder (Bedak Tabur)"],
         subgroups: [{ title: "Lip Makeup", items: ["Lip Oil", "Lip Gloss"] }],
       },

@@ -30,6 +30,7 @@ import ProcessTimeline from "../components/sections/ProcessTimeline.astro";
           <div data-slide hidden={idx !== 0}>
             <Image
               widths={[480, 768, 1200]}
+              quality={65}
               sizes="100vw"
               src={slide.image}
               alt=""
@@ -54,7 +55,7 @@ import ProcessTimeline from "../components/sections/ProcessTimeline.astro";
         <Container class="flex flex-wrap items-center gap-3">
           <WAButton variant="white" />
           <a
-            href="/outsourcing-flow"
+            href="/outsourcing-flow/"
             class="inline-flex h-11 items-center gap-2 rounded-xl border border-white/60 bg-black/30 px-5 text-sm font-semibold hover:bg-black/50"
           >
             Lihat Alur Maklon <Icon name="arrow-right" size={16} />
@@ -84,7 +85,7 @@ import ProcessTimeline from "../components/sections/ProcessTimeline.astro";
         <div class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
           {productCategories.map((cat) => (
             <a
-              href={`/products?category=${encodeURIComponent(cat.title)}`}
+              href={`/products/?category=${cat.id}`}
               class="reveal-up group flex flex-col items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-ink p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-white/30 hover:shadow-lg"
             >
               <h3 class="text-sm font-bold text-white group-hover:text-white transition-colors text-center">
@@ -98,7 +99,7 @@ import ProcessTimeline from "../components/sections/ProcessTimeline.astro";
 
     <section id="layanan" class="bg-base-200/40 py-16 md:py-20">
       <Container>
-        <SectionHeader label="Layanan" title="Solusi Lengkap untuk Brand Kecantikan Anda" />
+        <SectionHeader label="Layanan" title="Layanan Maklon untuk Merek Anda" />
 
         <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((svc) => {
@@ -114,8 +115,9 @@ import ProcessTimeline from "../components/sections/ProcessTimeline.astro";
                 class="group relative min-h-72 overflow-hidden rounded-2xl bg-ink shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl"
               >
                 <Image
-                  widths={[320, 480, 768]}
-                  sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+                  widths={[320, 480, 640]}
+                  quality={65}
+                  sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, 100vw"
                   src={svc.image}
                   alt={svc.title}
                   class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -150,8 +152,9 @@ import ProcessTimeline from "../components/sections/ProcessTimeline.astro";
         <div class="mt-10 flex flex-col gap-5 lg:flex-row lg:items-start">
           <div class="reveal-up relative overflow-hidden rounded-2xl lg:w-[32%] lg:shrink-0">
             <Image
-              widths={[320, 480, 768]}
-              sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+              widths={[320, 480, 640]}
+              quality={65}
+              sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, 100vw"
               src={factoryImages.lab}
               alt="Peralatan laboratorium formulasi"
               class="h-56 w-full object-cover lg:h-80"
@@ -213,8 +216,9 @@ import ProcessTimeline from "../components/sections/ProcessTimeline.astro";
                   class="group relative block aspect-square w-full overflow-hidden rounded-2xl border border-base-200/70 bg-base-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-md"
                 >
                   <Image
-                    widths={[320, 480, 768]}
-                    sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+                    widths={[320, 480, 640]}
+                    quality={65}
+                    sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, 100vw"
                     src={product.image}
                     alt={product.name}
                     class="h-full w-full object-cover transition-all duration-500 group-hover:scale-105"
@@ -244,7 +248,7 @@ import ProcessTimeline from "../components/sections/ProcessTimeline.astro";
         </div>
 
         <div class="mt-10 text-center">
-          <a href="/products" class="btn btn-outline btn-secondary">
+          <a href="/products/" class="btn btn-outline btn-secondary">
             Lihat Semua Produk
             <Icon name="lucide:arrow-right" class="h-4 w-4" />
           </a>
@@ -259,7 +263,7 @@ import ProcessTimeline from "../components/sections/ProcessTimeline.astro";
 
         <ProcessTimeline steps={processSteps.slice(0, 4)} heading="h3" />
         <div class="mt-8 text-center">
-          <a href="/outsourcing-flow" class="btn btn-outline btn-secondary">
+          <a href="/outsourcing-flow/" class="btn btn-outline btn-secondary">
             Lihat seluruh tahapan <Icon name="arrow-right" size={16} />
           </a>
         </div>
@@ -279,15 +283,12 @@ import ProcessTimeline from "../components/sections/ProcessTimeline.astro";
     </section>
 
     <section class="relative overflow-hidden bg-ink py-16 md:py-20">
-      <div
-        class="pointer-events-none absolute inset-0 opacity-[0.04]"
-        style="background-image: radial-gradient(circle at 25% 25%, white 1px, transparent 1px); background-size: 30px 30px;"
-      ></div>
+      <div class="dot-pattern pointer-events-none absolute inset-0 opacity-[0.04]"></div>
       <div class="pointer-events-none absolute -left-32 -top-32 h-[500px] w-[500px] rounded-full bg-white/5 blur-3xl"></div>
       <div class="pointer-events-none absolute -bottom-32 -right-32 h-[500px] w-[500px] rounded-full bg-white/5 blur-3xl"></div>
 
       <Container class="relative">
-        <SectionHeader label="Sertifikasi" tone="light" title="Konsultasi Dokumen Produk" />
+        <SectionHeader label="Persiapan" tone="light" title="Konsultasi Dokumen Produk" />
 
         <div class="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-6 sm:grid-cols-4">
           {certifications.map((cert) => (
@@ -302,10 +303,10 @@ import ProcessTimeline from "../components/sections/ProcessTimeline.astro";
 
         <div class="mt-10 text-center">
           <a
-            href="/certification"
+            href="/certification/"
             class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-ink hover:shadow-lg"
           >
-            Pelajari Sertifikasi
+            Bahas Dokumen Produk
             <Icon name="lucide:arrow-right" class="h-4 w-4" />
           </a>
         </div>

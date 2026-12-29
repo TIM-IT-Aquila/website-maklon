@@ -1,0 +1,22 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Container from "../ui/Container.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<MainLayout title={title} description={description}>
+  <main id="konten" tabindex="-1">
+    <Container maxWidth="3xl" class="py-24 text-center">
+      <h1 class="text-4xl font-bold">{title}</h1>
+      <p class="my-6">{description}</p>
+      <a class="font-bold text-ink underline" href="/products/">
+        Jelajahi kategori produk
+      </a>
+    </Container>
+  </main>
+</MainLayout>

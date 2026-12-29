@@ -12,6 +12,7 @@ import FacilityGallery from "../components/sections/FacilityGallery.astro";
 ---
 
 <MainLayout
+  socialImage="packaging"
   title="Tentang Perusahaan"
   description="Kenali tim maklon skincare, visi, misi, dan fasilitas pengembangan produk kami."
 >
@@ -117,10 +118,7 @@ import FacilityGallery from "../components/sections/FacilityGallery.astro";
     </section>
 
     <section class="relative overflow-hidden bg-ink py-16 md:py-24">
-      <div
-        class="pointer-events-none absolute inset-0 opacity-[0.04]"
-        style="background-image: radial-gradient(circle at 25% 25%, white 1px, transparent 1px); background-size: 30px 30px;"
-      ></div>
+      <div class="dot-pattern pointer-events-none absolute inset-0 opacity-[0.04]"></div>
       <div class="pointer-events-none absolute -left-32 -top-32 h-[500px] w-[500px] rounded-full bg-white/5 blur-3xl"></div>
       <div class="pointer-events-none absolute -bottom-32 -right-32 h-[500px] w-[500px] rounded-full bg-white/5 blur-3xl"></div>
 

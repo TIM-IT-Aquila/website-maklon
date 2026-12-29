@@ -5,7 +5,7 @@ import Container from "../ui/Container.astro";
 import Icon from "../ui/Icon.astro";
 import WAButton from "../ui/WAButton.astro";
 
-const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+const current = Astro.url.pathname;
 const linkClass =
   "block rounded-xl px-4 py-3 text-sm font-semibold hover:bg-base-200 aria-[current=page]:bg-primary/10 aria-[current=page]:text-secondary";
 ---
@@ -13,19 +13,15 @@ const linkClass =
 <header data-navbar class="sticky top-0 z-50 border-b border-base-300 bg-white/95 backdrop-blur-xl">
   <Container class="flex min-h-16 items-center justify-between gap-2">
     <a href="/">
-      <img
-        src={siteConfig.logo}
-        width="562"
-        height="158"
-        alt={siteConfig.name}
-        class="h-7 w-auto sm:h-8"
-      />
+      <span class="font-heading text-2xl font-bold text-ink whitespace-nowrap">
+        {siteConfig.name}
+      </span>
     </a>
-    <noscript>
-      <a class="lg:hidden" href="#site-footer">
-        Menu
-      </a>
-    </noscript>
+
+    <a data-menu-fallback class="lg:hidden" href="#site-footer">
+      Menu
+    </a>
+
     <button
       hidden
       type="button"

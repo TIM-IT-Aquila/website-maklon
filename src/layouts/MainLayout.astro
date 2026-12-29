@@ -1,6 +1,8 @@
 ---
 import { getImage } from "astro:assets";
 import "../styles/global.css";
+import { socialImages } from "../data/images";
+import { production, isPublicPage } from "../data/publication";
 import { siteConfig } from "../data/site";
 import { absoluteUrl, organization, jsonLd } from "../lib/seo";
 import Navbar from "../components/navigation/Navbar.astro";
@@ -9,7 +11,9 @@ import FloatingWA from "../components/layout/FloatingWA.astro";
 import CTASection from "../components/sections/CTASection.astro";
 
 interface Props {
-  title?: string;
+  title: string;
+  socialImage?: keyof typeof socialImages;
+  notFound?: boolean;
   description?: string;
   article?: { date: string; author: string; image: ImageMetadata };
   showGlobalCta?: boolean;
@@ -17,22 +21,27 @@ interface Props {
 
 const {
   title: pageTitle,
+  socialImage = siteConfig.defaultOgImage,
+  notFound = false,
   description = siteConfig.description,
   article,
   showGlobalCta = true,
 } = Astro.props;
-const title = pageTitle ? `${pageTitle} | ${siteConfig.name}` : siteConfig.name;
+const title = `${pageTitle} | ${siteConfig.name}`;
 const canonicalUrl = absoluteUrl(Astro.url.pathname);
-const ogImageUrl = absoluteUrl(
-  article
-    ? (
-        await getImage({
-          src: article.image,
-          format: "jpg",
-        })
-      ).src
-    : siteConfig.defaultOgImage,
-);
+const indexable = production && !notFound && isPublicPage(Astro.url.pathname);
+const source =
+  article && article.image.width >= 1200 && article.image.height >= 630
+    ? article.image
+    : socialImages[socialImage];
+const preview = await getImage({
+  src: source,
+  format: "jpg",
+  width: 1200,
+  height: 630,
+  fit: "cover",
+});
+const ogImageUrl = absoluteUrl(preview.src);
 const articleSchema = article && {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -50,18 +59,22 @@ const articleSchema = article && {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href={siteConfig.logo} />
+    <link rel="icon" type="image/svg+xml" href={siteConfig.favicon} />
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {!indexable && <meta name="robots" content="noindex, follow" />}
+    {!notFound && <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={article ? "article" : "website"} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!notFound && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:locale" content={siteConfig.locale} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -70,13 +83,7 @@ const articleSchema = article && {
     {articleSchema && (
       <script is:inline type="application/ld+json" set:html={jsonLd(articleSchema)} />
     )}
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Arsenal:wght@400;700&family=Josefin+Slab:wght@300;400;600;700&family=Karla:wght@300;400;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    {production && <link rel="sitemap" href="/sitemap-index.xml" />}
   </head>
   <body>
     <a

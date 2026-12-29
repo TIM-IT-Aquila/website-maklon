@@ -1,3 +1,4 @@
+import { publishedSlugs } from "./publication";
 type NavItem =
   | { label: string; href: string; children?: never; id?: never }
   | {
@@ -10,25 +11,25 @@ type NavItem =
 export const serviceLinks = [
   {
     label: "OEM / ODM",
-    href: "/oem-odm",
+    href: "/oem-odm/",
     description: "Pilihan formula dan kemasan untuk merek Anda",
     icon: "mdi:factory",
   },
   {
     label: "R&D",
-    href: "/research-development",
+    href: "/research-development/",
     description: "Riset bahan dan pengujian formula",
     icon: "mdi:flask",
   },
   {
     label: "Merek & Paten",
-    href: "/paten-brand",
+    href: "/paten-brand/",
     description: "Konsultasi merek dan notifikasi BPOM",
     icon: "mdi:file-certificate",
   },
   {
     label: "Halal",
-    href: "/halal",
+    href: "/halal/",
     description: "Persiapan sertifikasi halal produk",
     icon: "mdi:check-circle",
   },
@@ -42,19 +43,19 @@ export const navItems: NavItem[] = [
     children: [
       {
         label: "Perusahaan",
-        href: "/company",
+        href: "/company/",
         description: "Profil & visi misi perusahaan",
         icon: "mdi:office-building",
       },
       {
         label: "Sertifikasi",
-        href: "/certification",
+        href: "/certification/",
         description: "Sertifikasi & legalitas produk",
         icon: "mdi:check-decagram",
       },
       {
         label: "Alur Maklon",
-        href: "/outsourcing-flow",
+        href: "/outsourcing-flow/",
         description: "Tahapan proses maklon",
         icon: "mdi:sign-direction",
       },
@@ -65,14 +66,12 @@ export const navItems: NavItem[] = [
     label: "Layanan",
     children: serviceLinks,
   },
-  { label: "Produk", href: "/products" },
-  { label: "Kontak", href: "/contact" },
+  { label: "Produk", href: "/products/" },
+  { label: "Kontak", href: "/contact/" },
 ];
 
 export const footerLinks = [
-  { label: "Layanan", href: "/services" },
-  { label: "Portofolio", href: "/portofolio" },
-  { label: "CSR", href: "/csr" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Blog", href: "/blog" },
+  { label: "Layanan", href: "/services/" },
+  ...(publishedSlugs.length ? [{ label: "Blog", href: "/blog/" }] : []),
+  { label: "FAQ", href: "/faq/" },
 ];

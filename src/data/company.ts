@@ -1,39 +1,40 @@
+import { siteConfig } from "./site";
 import { factoryImages } from "./images";
 
 export const facilityGalleryItems = [
   {
     label: "Laboratorium R&D",
-    image: factoryImages.laboratium,
+    image: factoryImages.laboratory,
     icon: "lucide:flask-conical",
     layout: "featured",
   },
   {
     label: "Ruang QC",
-    image: factoryImages.ruangqc,
+    image: factoryImages.qualityControl,
     icon: "lucide:microscope",
     layout: "square",
   },
   {
     label: "Lini Produksi",
-    image: factoryImages.liniproduksi,
+    image: factoryImages.productionLineArea,
     icon: "lucide:factory",
     layout: "square",
   },
   {
     label: "Area Pengemasan",
-    image: factoryImages.areapengemasan,
+    image: factoryImages.packaging,
     icon: "lucide:package",
     layout: "square",
   },
   {
     label: "Ruang Sampling",
-    image: factoryImages.ruangsampling,
+    image: factoryImages.sampling,
     icon: "lucide:beaker",
     layout: "square",
   },
   {
     label: "Gudang Bahan Baku",
-    image: factoryImages.gudangbahanbaku,
+    image: factoryImages.warehouse,
     icon: "lucide:warehouse",
     layout: "wide",
   },
@@ -64,7 +65,7 @@ export const coreValues = [
   {
     title: "Quality",
     icon: "lucide:sparkles",
-    desc: "Setiap produk melalui quality control ketat — tidak ada kompromi terhadap kualitas.",
+    desc: "Menjaga kualitas melalui pemeriksaan sesuai spesifikasi produk yang disepakati.",
   },
   {
     title: "Partnership",
@@ -74,7 +75,6 @@ export const coreValues = [
 ];
 
 export const ourStory = [
-  "Kami hadir untuk membantu para pemilik brand yang ingin membuat produk skincare tanpa harus memiliki pabrik sendiri. Dengan layanan maklon profesional, setiap ide produk dapat diwujudkan dari konsep hingga siap jual.",
-  "Berawal dari keprihatinan melihat banyak brand lokal kesulitan menemukan partner produksi yang tepat, kami membangun sistem maklon yang transparan, terpercaya, dan berkualitas.",
-  "Dari konsultasi awal hingga produk sampai di tangan customer, kami dampingi setiap langkahnya. Tim R&D, produksi, dan legalitas kami siap mendukung Anda.",
+  `${siteConfig.name} membantu pemilik merek mengembangkan produk skincare dan kosmetik, mulai dari konsep dan formulasi hingga produksi dan pengemasan.`,
+  `Pabrik di Indramayu dimiliki oleh ${siteConfig.factoryOwnership}. Konsultasikan jenis produk, pilihan bahan, dan desain kemasan yang sesuai dengan kebutuhan merek Anda.`,
 ];

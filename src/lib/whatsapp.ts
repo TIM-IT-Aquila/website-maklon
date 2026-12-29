@@ -20,9 +20,9 @@ export function createConsultationMessage(fields: ConsultationMessageFields): st
     "",
     `Nama: ${fields.nama}`,
     `No. WhatsApp: ${fields.wa}`,
-    `Email: ${fields.email}`,
+    `Email: ${fields.email || "-"}`,
     `Jenis Produk: ${fields.produk}`,
-    `Estimasi: ${fields.estimasi}`,
+    fields.estimasi ? `Jumlah: ${fields.estimasi} pcs` : "Jumlah belum ditentukan",
     `Status Merek: ${fields.statusMerek}`,
     `Pesan: ${fields.pesan}`,
   ].join("\n");

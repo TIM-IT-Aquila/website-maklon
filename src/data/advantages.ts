@@ -1,3 +1,4 @@
+import { minimumOrder } from "./site";
 export const advantages = [
   {
     icon: "lucide:factory",
@@ -17,7 +18,7 @@ export const advantages = [
   {
     icon: "lucide:package",
     title: "Jumlah Pesanan",
-    desc: "Bahas jumlah minimum sesuai kategori produk dan kemasan.",
+    desc: `Minimum pemesanan ${minimumOrder}. Diskusikan pilihan produk dan kemasannya.`,
   },
   {
     icon: "lucide:microscope",

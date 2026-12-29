@@ -2,13 +2,14 @@
 import Container from "../components/ui/Container.astro";
 import Icon from "../components/ui/Icon.astro";
 import PageHero from "../components/ui/PageHero.astro";
-import { legalPillars, patenBrandHero } from "../data/paten-brand-legal";
+import { legalPillars, patenBrandHero } from "../data/paten-brand";
 import { siteConfig } from "../data/site";
 import { createWhatsappLink } from "../lib/whatsapp";
 import MainLayout from "../layouts/MainLayout.astro";
 ---
 
 <MainLayout
+  socialImage="formulation"
   title="Pendaftaran Merek & HKI"
   description="Layanan legalitas merek skincare dan kosmetik."
 >
@@ -21,8 +22,7 @@ import MainLayout from "../layouts/MainLayout.astro";
         titleAccent="dan Produk"
       >
         <p slot="description" class="mt-3 max-w-lg text-sm leading-relaxed text-white md:text-base">
-          Kami mengurus HAKI, izin edar BPOM, dan sertifikasi halal — Anda fokus membangun dan
-          memasarkan brand skincare Anda.
+          Diskusikan kebutuhan merek, notifikasi kosmetik, dan persiapan sertifikasi halal.
         </p>
       </PageHero>
 
@@ -35,8 +35,7 @@ import MainLayout from "../layouts/MainLayout.astro";
             Pendampingan <span class="text-ink">Legalitas</span> Brand Anda
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-base-content/75">
-            Dari pendaftaran merek hingga sertifikasi halal — tim legal kami dampingi setiap
-            prosesnya.
+            Pilih topik untuk menanyakan proses dan dokumen yang diperlukan.
           </p>
         </div>
 

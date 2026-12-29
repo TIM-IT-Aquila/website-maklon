@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 .env.*
 !.env.example
+
+# Archived factory documents are not website assets.
+/src/assets/sertifikat/

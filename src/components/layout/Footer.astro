@@ -5,7 +5,10 @@ import Container from "../ui/Container.astro";
 import Icon from "../ui/Icon.astro";
 import WAButton from "../ui/WAButton.astro";
 
-const currentYear = new Date().getFullYear();
+const currentYear = new Intl.DateTimeFormat("id-ID", {
+  year: "numeric",
+  timeZone: siteConfig.timeZone,
+}).format(new Date());
 const companyNavItems = navItems.find((item) => item.id === "company")?.children ?? [];
 const serviceNavItems = navItems.find((item) => item.id === "services")?.children ?? [];
 ---
@@ -19,13 +22,9 @@ const serviceNavItems = navItems.find((item) => item.id === "services")?.childre
           href="/"
           class="group flex items-center gap-3 transition-all duration-500 hover:opacity-85"
         >
-          <img
-            width="562"
-            height="158"
-            src={siteConfig.logo}
-            alt={siteConfig.name}
-            class="h-10 w-auto"
-          />
+          <span class="font-heading text-2xl font-bold text-ink whitespace-nowrap">
+            {siteConfig.name}
+          </span>
         </a>
         <p class="mt-4 text-sm leading-relaxed text-base-content/70">{siteConfig.description}</p>
       </div>
@@ -96,6 +95,12 @@ const serviceNavItems = navItems.find((item) => item.id === "services")?.childre
           Kontak
         </h2>
 
+        <a
+          class="mt-4 block break-all text-sm text-ink underline"
+          href={`mailto:${siteConfig.email}`}
+        >
+          {siteConfig.email}
+        </a>
         <div class="mt-6">
           <a
             href={siteConfig.instagram}
@@ -115,7 +120,7 @@ const serviceNavItems = navItems.find((item) => item.id === "services")?.childre
 
     <div class="mt-10 border-t border-base-300 pt-6 text-center text-sm text-base-content/75">
       &copy; {currentYear}
-      {siteConfig.name}. All rights reserved.
+      {siteConfig.legalName}.
     </div>
   </Container>
 </footer>
