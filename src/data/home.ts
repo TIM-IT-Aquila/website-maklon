@@ -3,13 +3,13 @@ import { factoryImages } from "./images";
 export const homeHeroSlides = [
   {
     image: factoryImages.laboratory,
-    titleMain: "Laboratorium Modern",
-    titleAccent: "untuk Formulasi Presisi",
-    description: "Diskusikan bahan aktif, tekstur, dan aroma yang Anda inginkan bersama tim R&D.",
+    titleMain: "Rancang Formula",
+    titleAccent: "untuk Merek Anda",
+    description: "Diskusikan bahan aktif, tekstur, dan aroma yang Anda inginkan.",
   },
   {
     image: factoryImages.qualityControl,
-    titleMain: "Produksi Berkualitas",
+    titleMain: "Produksi Skincare",
     titleAccent: "dari Konsep hingga Kemasan",
     description:
       "Tentukan spesifikasi produk dan kemasan, lalu bahas proses pemeriksaan mutu sebelum pengiriman.",
@@ -25,6 +25,6 @@ export const homeHeroSlides = [
     titleMain: "Riset & Inovasi",
     titleAccent: "Pilihan Formula Skincare",
     description:
-      "Pilih formula yang tersedia atau kustomisasi sesuai kebutuhan dari konsultasi hingga produk siap jual.",
+      "Bandingkan formula yang tersedia dengan pilihan pengembangan khusus untuk merek Anda.",
   },
 ] as const;

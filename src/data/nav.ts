@@ -18,11 +18,11 @@ export const serviceLinks = [
   {
     label: "R&D",
     href: "/research-development/",
-    description: "Riset bahan dan pengujian formula",
+    description: "Bahan dan kebutuhan uji formula",
     icon: "mdi:flask",
   },
   {
-    label: "Merek & Paten",
+    label: "Merek & Dokumen",
     href: "/paten-brand/",
     description: "Konsultasi merek dan notifikasi BPOM",
     icon: "mdi:file-certificate",

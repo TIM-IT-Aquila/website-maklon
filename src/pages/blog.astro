@@ -29,6 +29,7 @@ const posts = blogPosts.filter((post) => publishedSlugs.includes(post.slug));
               <div class="reveal-up">
                 <a
                   href={"/blog/" + post.slug + "/"}
+                  aria-label={post.title}
                   class="group block overflow-hidden rounded-2xl shadow-md transition-all duration-400 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1"
                 >
                   <figure class="aspect-[16/10] w-full overflow-hidden rounded-2xl">
@@ -36,7 +37,7 @@ const posts = blogPosts.filter((post) => publishedSlugs.includes(post.slug));
                       widths={[360, 640, 960]}
                       sizes="(min-width: 64rem) 50vw, 100vw"
                       src={post.image}
-                      alt={post.title}
+                      alt={post.imageAlt}
                       class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
                     />

@@ -1,10 +1,8 @@
 import { legalDocuments } from "./images";
 export const halalHero = {
   image: legalDocuments,
-  alt: "Dokumen legalitas dan sertifikasi halal produk skincare",
+  alt: "Ilustrasi peralatan laboratorium kosmetik",
 };
-
-export const halalBadges = ["BPJPH", "SJPH", "SIHALAL"] as const;
 
 export const halalTopics = [
   {
@@ -24,9 +22,9 @@ export const halalTopics = [
   {
     icon: "lucide:scroll-text",
     title: "Pengajuan Sertifikasi",
-    desc: "Pendampingan pengajuan dokumen sertifikasi halal produk.",
+    desc: "Dokumen dan pihak yang mengajukan permohonan.",
     detail:
-      "Tim kami dapat membantu membahas persiapan dokumen formula, SJPH, serta pengajuan melalui SIHALAL.",
+      "Tanyakan dokumen formula dan SJPH yang perlu disiapkan sebelum pengajuan melalui SIHALAL.",
   },
 ] as const;
 
@@ -40,8 +38,8 @@ export const halalFaqs = [
     a: "Waktu proses bergantung pada kesiapan dokumen dan jadwal audit. Tanyakan estimasi terbaru saat konsultasi.",
   },
   {
-    q: "Apakah tim Anda mendampingi dari awal hingga sertifikat terbit?",
-    a: "Diskusikan lingkup pendampingan, mulai dari penyiapan berkas hingga tindak lanjut pengajuan.",
+    q: "Siapa yang mengajukan permohonan?",
+    a: "Sepakati siapa yang menyiapkan berkas, mengajukan permohonan, dan menindaklanjuti hasilnya.",
   },
   {
     q: "Apa saja yang diaudit dalam sertifikasi halal?",
@@ -50,4 +48,4 @@ export const halalFaqs = [
 ];
 
 export const halalWaMessage =
-  "Halo, saya ingin konsultasi produk skincare halal — dari bahan baku, proses produksi, hingga pengurusan sertifikat halal.";
+  "Halo, saya ingin konsultasi produk skincare halal — dari bahan baku, proses produksi, hingga dokumen pengajuan.";

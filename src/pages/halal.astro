@@ -6,7 +6,7 @@ import ConsultationDialog from "../components/ui/ConsultationDialog.astro";
 import PageHero from "../components/ui/PageHero.astro";
 import SectionHeader from "../components/ui/SectionHeader.astro";
 import { siteConfig } from "../data/site";
-import { halalTopics, halalFaqs, halalWaMessage, halalHero, halalBadges } from "../data/halal";
+import { halalTopics, halalFaqs, halalWaMessage, halalHero } from "../data/halal";
 import { createWhatsappLink } from "../lib/whatsapp";
 import MainLayout from "../layouts/MainLayout.astro";
 ---
@@ -29,13 +29,6 @@ import MainLayout from "../layouts/MainLayout.astro";
         titleMain="Persiapan Sertifikasi"
         titleAccent="Halal"
       >
-        <div class="mt-6 flex flex-wrap gap-2">
-          {halalBadges.map((badge) => (
-            <span class="badge badge-outline border-white/30 bg-white/10 text-white backdrop-blur-sm">
-              {badge}
-            </span>
-          ))}
-        </div>
         <p class="mt-5 max-w-xl text-base leading-relaxed text-white md:text-lg">
           Diskusikan persiapan pengajuan sertifikasi halal produk skincare Anda.
         </p>
@@ -43,7 +36,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 
       <div class="bg-base-200/30 py-14 md:py-16">
         <Container>
-          <SectionHeader label="Persiapan Halal" title="Tiga Hal yang Perlu Disiapkan" />
+          <SectionHeader label="Persiapan Halal" title="Tiga Topik untuk Konsultasi" />
 
           <div class="mt-10 grid gap-4 md:grid-cols-3">
             {halalTopics.map((item) => (

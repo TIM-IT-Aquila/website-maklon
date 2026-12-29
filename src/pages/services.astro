@@ -14,7 +14,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 <MainLayout
   socialImage="bodycare"
   title="Layanan Maklon Skincare"
-  description="Layanan maklon skincare, bodycare, haircare, dan baby care dari riset formula hingga produk siap distribusi."
+  description="Layanan maklon skincare, bodycare, haircare, dan baby care dari riset formula hingga pengemasan."
 >
   <main id="konten" tabindex="-1" class="overflow-x-hidden">
     <PageHero
@@ -22,11 +22,11 @@ import MainLayout from "../layouts/MainLayout.astro";
       image={servicesHero.image}
       alt={servicesHero.alt}
       titleMain="Layanan Maklon"
-      titleAccent="Dari Ide hingga Siap Jual"
+      titleAccent="Dari Ide hingga Kemasan"
     >
       <p slot="description" class="mt-4 max-w-xl text-sm leading-relaxed text-white md:text-base">
-        Wujudkan brand kecantikan Anda melalui pendampingan terintegrasi, mulai dari konsultasi,
-        formulasi, legalitas, hingga produksi.
+        Ceritakan ide produk Anda. Bahas pilihan formula, jenis kemasan, dan jumlah produksi yang
+        sesuai untuk merek Anda.
       </p>
 
       <div class="mt-7">
@@ -52,7 +52,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 
     <section class="bg-base-200/45 py-20 md:py-24">
       <Container>
-        <SectionHeader label="Layanan Spesialis" title="Dukungan yang Dibutuhkan Brand Anda" />
+        <SectionHeader label="Topik Konsultasi" title="Dukungan yang Dibutuhkan Brand Anda" />
 
         <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {serviceLinks.map((service) => (
@@ -66,7 +66,7 @@ import MainLayout from "../layouts/MainLayout.astro";
               <h3 class="mt-5 text-lg font-bold">{service.label}</h3>
               <p class="mt-2 text-sm leading-relaxed text-base-content/75">{service.description}</p>
               <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-ink">
-                Pelajari layanan
+                Lihat detail
                 <Icon
                   name="lucide:arrow-right"
                   class="h-4 w-4 transition-transform group-hover:translate-x-1"
@@ -80,7 +80,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 
     <section class="bg-base-100 py-20 md:py-24">
       <Container>
-        <SectionHeader label="One-stop Service" title="Kami Dampingi di Setiap Tahap" />
+        <SectionHeader label="Alur Maklon" title="Hal yang Perlu Disepakati Sebelum Produksi" />
 
         <div class="relative mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           {processSteps.map((service) => (

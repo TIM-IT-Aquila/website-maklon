@@ -13,35 +13,35 @@ import CTASection from "../components/sections/CTASection.astro";
 interface Props {
   title: string;
   socialImage?: keyof typeof socialImages;
-  notFound?: boolean;
   description?: string;
-  article?: { date: string; author: string; image: ImageMetadata };
+  article?: { date: string; author: string; image: ImageMetadata; imageAlt: string };
   showGlobalCta?: boolean;
 }
 
 const {
   title: pageTitle,
   socialImage = siteConfig.defaultOgImage,
-  notFound = false,
   description = siteConfig.description,
   article,
   showGlobalCta = true,
 } = Astro.props;
 const title = `${pageTitle} | ${siteConfig.name}`;
 const canonicalUrl = absoluteUrl(Astro.url.pathname);
-const indexable = production && !notFound && isPublicPage(Astro.url.pathname);
-const source =
+const published = isPublicPage(Astro.url.pathname);
+const social =
   article && article.image.width >= 1200 && article.image.height >= 630
-    ? article.image
+    ? { image: article.image, alt: article.imageAlt }
     : socialImages[socialImage];
-const preview = await getImage({
-  src: source,
-  format: "jpg",
-  width: 1200,
-  height: 630,
-  fit: "cover",
-});
-const ogImageUrl = absoluteUrl(preview.src);
+const preview =
+  published &&
+  (await getImage({
+    src: social.image,
+    format: "jpg",
+    width: 1200,
+    height: 630,
+    fit: "cover",
+  }));
+const ogImageUrl = preview ? absoluteUrl(preview.src) : undefined;
 const articleSchema = article && {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -63,27 +63,33 @@ const articleSchema = article && {
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    {!indexable && <meta name="robots" content="noindex, follow" />}
-    {!notFound && <link rel="canonical" href={canonicalUrl} />}
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content={article ? "article" : "website"} />
-    {!notFound && <meta property="og:url" content={canonicalUrl} />}
-    <meta property="og:site_name" content={siteConfig.name} />
-    <meta property="og:locale" content={siteConfig.locale} />
-    <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageUrl} />
-    <script is:inline type="application/ld+json" set:html={jsonLd(organization)} />
-    {articleSchema && (
-      <script is:inline type="application/ld+json" set:html={jsonLd(articleSchema)} />
+    {(!production || !published) && <meta name="robots" content="noindex, follow" />}
+    {published && (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content={article ? "article" : "website"} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:site_name" content={siteConfig.name} />
+        <meta property="og:locale" content={siteConfig.locale} />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:image:alt" content={social.alt} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image:alt" content={social.alt} />
+        <meta name="twitter:image" content={ogImageUrl} />
+        <script is:inline type="application/ld+json" set:html={jsonLd(organization)} />
+        {articleSchema && (
+          <script is:inline type="application/ld+json" set:html={jsonLd(articleSchema)} />
+        )}
+        {production && <link rel="sitemap" href="/sitemap-index.xml" />}
+      </>
     )}
-    {production && <link rel="sitemap" href="/sitemap-index.xml" />}
   </head>
   <body>
     <a

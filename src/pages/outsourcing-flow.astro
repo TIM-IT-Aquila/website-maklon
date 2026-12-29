@@ -9,7 +9,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 <MainLayout
   socialImage="packaging"
   title="Alur Maklon"
-  description="Proses maklon yang terstruktur dari konsultasi hingga produk siap dikirim."
+  description="Panduan membahas konsep produk, sampel, dokumen, produksi, dan pengiriman saat konsultasi maklon."
 >
   <main id="konten" tabindex="-1" class="overflow-hidden bg-base-100">
     <section class="relative py-16 md:py-24">
@@ -18,8 +18,8 @@ import MainLayout from "../layouts/MainLayout.astro";
       <Container maxWidth="6xl" class="relative">
         <SectionHeader
           as="h1"
-          label={`${processSteps.length} Tahap Terarah`}
-          title="Proses Maklon dari Ide hingga Siap Jual"
+          label={`${processSteps.length} Topik Konsultasi`}
+          title="Merencanakan Maklon dari Ide hingga Pengiriman"
         />
 
         <ProcessTimeline steps={processSteps} heading="h2" />

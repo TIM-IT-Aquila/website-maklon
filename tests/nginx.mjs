@@ -1,6 +1,9 @@
-import { readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 
+const mode = process.argv[3];
+assert.ok(["production", "staging"].includes(mode), "Specify the expected image mode");
+const production = mode === "production";
 const base = new URL(process.argv[2]);
 assert.equal(base.hostname, "127.0.0.1");
 
@@ -49,13 +52,28 @@ for (const font of readdirSync("dist/fonts").filter((f) => f.endsWith(".woff2"))
 }
 const redirect = await request("/products?category=Body%20Care", 301);
 assert.equal(redirect.headers.get("location"), "/products/?category=Body%20Care");
-await request("/robots.txt");
-await request("/sitemap-index.xml");
-const xml = await (await request("/sitemap-0.xml")).text();
-const pages = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)];
-assert.ok(pages.length >= 12);
-for (const [, url] of pages) await request(new URL(url).pathname);
+assert.equal(html.includes("noindex"), !production);
+const robots = await (await request("/robots.txt")).text();
+assert.equal(robots.includes("Sitemap:"), production);
+if (production) {
+  assert.match(robots, /Sitemap: https:\/\/tollmanufacturing\.id\/sitemap-index\.xml/);
+  await request("/sitemap-index.xml");
+  const xml = await (await request("/sitemap-0.xml")).text();
+  const pages = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)];
+  assert.equal(xml, readFileSync("dist/sitemap-0.xml", "utf8"));
+  for (const [, url] of pages)
+    assert.doesNotMatch(await (await request(new URL(url).pathname)).text(), /noindex/);
+} else {
+  await request("/sitemap-index.xml", 404);
+  await request("/sitemap-0.xml", 404);
+}
+for (const path of ["/csr/", "/portofolio/", "/blog/", "/blog/tren-skincare-2026/"]) {
+  const notice = await (await request(path)).text();
+  assert.match(notice, /noindex/);
+  assert.doesNotMatch(notice, /rel="canonical"|og:title|BlogPosting/);
+}
 for (const path of [
+  "/404.html",
   "/missing-route/",
   "/missing.css",
   "/_astro/missing.js",
@@ -65,8 +83,11 @@ for (const path of [
   "/assets/sertifikat/CKPB-NEW.png",
   "/assets/sertifikat/HALALL.png",
   "/assets/sertifikat/HAKI.png",
-])
-  assert.match(await (await request(path, 404)).text(), /Halaman tidak ditemukan/);
+]) {
+  const error = await (await request(path, 404)).text();
+  assert.match(error, /Halaman tidak ditemukan/);
+  assert.match(error, /noindex/);
+}
 console.log(
-  `Nginx OK, ${pages.length} pages, ${new Set(assets).size} home assets, sitemap, robots, redirects and 404s`,
+  `Nginx OK, ${mode}, ${new Set(assets).size} home assets, sitemap, robots, redirects and 404s`,
 );

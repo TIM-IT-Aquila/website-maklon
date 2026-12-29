@@ -9,11 +9,10 @@ export const odmServiceOptions = [
     title: "White Label",
     icon: "lucide:package-check",
     description:
-      "Luncurkan brand kosmetik Anda tanpa harus memulai dari nol. Pilih produk yang telah dikembangkan oleh tim R&D kami, kemudian sesuaikan dengan identitas merek dan desain kemasan Anda.",
+      "Mulai dengan formula yang tersedia, lalu pilih kemasan dan tampilan yang sesuai dengan merek Anda.",
     highlights: [
-      "Produk siap diproduksi",
-      "Pilihan desain kemasan",
-      "Formula telah melalui proses pengembangan",
+      "Pilihan formula yang tersedia",
+      "Referensi kemasan",
       "Penyesuaian identitas merek",
     ],
   },
@@ -26,19 +25,18 @@ export const odmServiceOptions = [
       "Formula lebih personal",
       "Diferensiasi produk lebih kuat",
       "Pilihan penyesuaian bahan aktif",
-      "Didampingi oleh tim R&D",
+      "Diskusi karakter formula",
     ],
   },
   {
     title: "Full Custom",
     icon: "lucide:flask-conical",
     description:
-      "Bangun produk yang benar-benar unik mulai dari konsep hingga siap jual. Tim R&D kami akan mengembangkan produk berdasarkan kebutuhan, target pasar, dan identitas brand Anda. Layanan ini cocok bagi brand yang mengutamakan inovasi dan ingin memiliki produk eksklusif dengan nilai kompetitif.",
+      "Mulai dari kebutuhan calon pengguna. Tentukan tekstur, aroma, dan pengalaman pemakaian yang Anda inginkan sebagai dasar pengembangan formula.",
     highlights: [
       "Produk dikembangkan khusus",
-      "Fleksibilitas tinggi dalam pemilihan bahan",
+      "Diskusi pilihan bahan",
       "Karakter produk sesuai identitas brand",
-      "Pendampingan dari ide hingga produksi massal",
     ],
   },
 ] as const;
@@ -47,47 +45,45 @@ export const materialConcepts = [
   {
     title: "Conventional",
     icon: "lucide:beaker",
-    description:
-      "Produk efektif dengan performa optimal untuk berbagai kebutuhan pasar, dengan fokus pada efektivitas, stabilitas, dan efisiensi produksi.",
+    description: "Pilih kombinasi bahan berdasarkan fungsi produk, tekstur, dan target pasar.",
   },
   {
     title: "Natural",
     icon: "lucide:leaf",
-    description:
-      "Produk berbasis bahan alami untuk konsep clean beauty, menggunakan bahan baku pilihan yang lebih lembut dan nyaman digunakan.",
+    description: "Bahas bahan alami yang ingin Anda tonjolkan dalam formula.",
   },
   {
     title: "Organic",
     icon: "lucide:sprout",
     description:
-      "Produk premium dengan konsep natural dan organik, untuk brand yang ingin menghadirkan nilai premium dan konsep yang lebih berkelanjutan.",
+      "Diskusikan asal bahan dan dokumen pendukung sebelum menentukan klaim organik pada label.",
   },
 ] as const;
 
 export const oemOdmFaqs = [
   {
     q: "Apa itu jasa maklon kosmetik?",
-    a: "Maklon kosmetik adalah layanan produksi kosmetik dengan merek (brand) milik Anda. Kami membantu mulai dari pengembangan produk, produksi, pengurusan legalitas, hingga produk siap dipasarkan.",
+    a: "Maklon kosmetik adalah jasa pembuatan kosmetik untuk dipasarkan dengan merek Anda.",
   },
   {
     q: "Apa perbedaan White Label, Semi Custom, dan Full Custom?",
-    a: "White Label\nMenggunakan produk siap produksi yang dapat dipasarkan dengan merek Anda.\n\nSemi Custom\nMenambahkan beberapa bahan aktif pada produk White Label dengan penyesuaian tertentu agar lebih sesuai dengan kebutuhan brand.\n\nFull Custom\nMengembangkan produk baru secara eksklusif sesuai konsep dan target pasar Anda.",
+    a: "White Label menggunakan formula yang sudah tersedia. Semi Custom berangkat dari formula yang ada dengan penyesuaian tertentu. Full Custom dimulai dari konsep produk Anda.",
   },
   {
     q: "Apakah saya bisa membawa formula sendiri?",
-    a: "Ya. Kami dapat membantu proses evaluasi, scale-up, dan produksi sesuai standar manufaktur yang berlaku.",
+    a: "Untuk OEM, sampaikan karakter formula dan kebutuhan produksi Anda. Diskusikan kelayakannya sebelum menyepakati spesifikasi akhir.",
   },
   {
     q: "Apakah tim Anda membantu pengurusan BPOM dan Halal?",
-    a: "Konsultasikan kebutuhan dokumen BPOM dan halal untuk produk Anda serta cakupan pendampingannya.",
+    a: "Sampaikan dokumen yang sudah tersedia. Tanyakan lingkup layanan dan pembagian tanggung jawab untuk setiap pengajuan.",
   },
   {
     q: "Bagaimana cara memulai kerja sama?",
-    a: "Prosesnya sangat mudah:\n\n1. Konsultasi kebutuhan produk.\n2. Menentukan konsep (White Label, Semi Custom, atau Full Custom).\n3. Pengembangan (revisi/ACC) dan persetujuan sampel.\n4. Pengurusan legalitas.\n5. Produksi massal.\n6. Produk siap dipasarkan.",
+    a: "Mulai dengan kategori produk, target pengguna, dan perkiraan jumlah pesanan. Tim kami akan membahas pilihan OEM atau ODM bersama Anda.",
   },
   {
     q: "Apakah saya bisa membawa kemasan sendiri?",
-    a: "Ya. Kemasan dapat disesuaikan dengan kebutuhan Anda.",
+    a: "Kirimkan spesifikasi atau contoh kemasan saat konsultasi untuk membahas kesesuaiannya dengan formula dan proses pengisian.",
   },
 ] as const;
 
@@ -98,7 +94,6 @@ export const manufacturingOptions = [
     points: [
       "Produksi berdasarkan formula atau konsep yang dimiliki pelanggan.",
       "Cocok untuk brand yang sudah memiliki formula sendiri.",
-      "Fleksibilitas tinggi.",
     ],
   },
   {

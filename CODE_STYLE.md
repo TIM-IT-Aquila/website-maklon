@@ -6,7 +6,7 @@ Lihat [AGENTS.md](AGENTS.md) untuk batasan proyek, [README.md](README.md) untuk 
 
 - Simpan identitas dan kontak di `src/data/site.ts`, menu di `nav.ts` dan gambar bersama di `images.ts`. Data yang hanya dimiliki satu domain berada di modul domain beserta tipenya. Ikuti [alur verifikasi bisnis](docs/audit/DECISIONS.md) sebelum menerbitkan klaim.
 - Gunakan URL internal halaman dengan garis miring penutup. Gunakan `createWhatsappLink` dengan nomor tujuan dari konfigurasi dan teks mentah. Helper memeriksa tujuan lalu melakukan encoding satu kali. Jangan menyimpan input pengunjung ke URL halaman, log, atau penyimpanan lokal.
-- Susun judul dan deskripsi spesifik di route. `MainLayout` menambahkan merek, canonical dan metadata sosial. Serialisasi data terstruktur dengan `jsonLd`. Hindari menambahkan URL produksi langsung di template.
+- Susun judul dan deskripsi spesifik di route. `MainLayout` menambahkan merek. Canonical dan metadata sosial hanya muncul untuk path yang disetujui di `publication.ts`. Serialisasi data terstruktur dengan `jsonLd`. Hindari menambahkan URL produksi langsung di template.
 - Jaga TypeScript strict. Hapus ekspor tanpa konsumen, hindari data contoh yang tampil sebagai fakta, dan batasi dependensi pada kebutuhan nyata.
 
 ## Tampilan

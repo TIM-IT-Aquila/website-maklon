@@ -1,6 +1,6 @@
 # Audit lanjutan dari d4e7fdb
 
-Pengukuran 29 Desember 2026. [Hasil pertama](RESULTS.md) tetap menjadi arsip. [Keputusan bisnis](DECISIONS.md) dan [panduan build](../../README.md) berlaku untuk branch ini.
+Arsip pengukuran 29 Desember 2026. Untuk kebijakan rilis terbaru, Docker kini membutuhkan mode eksplisit dan URL draf tidak lagi menampilkan judul. [Hasil pertama](RESULTS.md) tetap menjadi arsip. [Keputusan bisnis](DECISIONS.md) dan [panduan build](../../README.md) berlaku untuk branch ini.
 
 ## Bukti sebelum dan sesudah
 

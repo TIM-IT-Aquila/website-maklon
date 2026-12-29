@@ -11,12 +11,12 @@ export const processSteps = [
     step: 2,
     title: "Riset & Formulasi",
     icon: "lucide:flask-conical",
-    desc: "Tentukan karakter formula bersama tim R&D.",
+    desc: "Bahas karakter formula yang Anda inginkan.",
     detail: "Bahas pilihan bahan, tekstur, aroma, dan kebutuhan pengujian sesuai konsep produk.",
   },
   {
     step: 3,
-    title: "Pembuatan Sampel",
+    title: "Pilihan Sampel",
     icon: "lucide:beaker",
     desc: "Evaluasi sampel sebelum produksi massal.",
     detail:
@@ -24,7 +24,7 @@ export const processSteps = [
   },
   {
     step: 4,
-    title: "Revisi Sampel",
+    title: "Rencana Revisi",
     icon: "lucide:refresh-cw",
     desc: "Sampaikan perubahan yang Anda inginkan.",
     detail:
@@ -32,7 +32,7 @@ export const processSteps = [
   },
   {
     step: 5,
-    title: "Pengujian",
+    title: "Kebutuhan Uji",
     icon: "lucide:flask-conical",
     desc: "Tentukan pengujian yang dibutuhkan produk.",
     detail:
@@ -48,11 +48,11 @@ export const processSteps = [
   },
   {
     step: 7,
-    title: "Pengurusan Legalitas",
+    title: "Persiapan Dokumen",
     icon: "lucide:file-text",
     desc: "Identifikasi dokumen yang diperlukan.",
     detail:
-      "Tim kami mendampingi persiapan dokumen untuk notifikasi BPOM, sertifikasi halal, uji laboratorium, dan pendaftaran merek. Konfirmasikan cakupan layanan sesuai produk Anda.",
+      "Bahas kebutuhan dokumen BPOM, halal, hasil uji, dan pendaftaran merek. Sepakati pihak yang bertanggung jawab atas setiap pengajuan.",
   },
   {
     step: 8,

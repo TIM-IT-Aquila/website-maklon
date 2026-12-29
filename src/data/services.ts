@@ -3,7 +3,7 @@ export const servicesHero = { image: factoryProduction, alt: "Area produksi makl
 export const services = [
   {
     title: "Maklon Skincare",
-    desc: "Produksi berbagai produk perawatan kulit wajah dan tubuh dengan formula terkini.",
+    desc: "Produksi berbagai produk perawatan kulit wajah dan tubuh.",
     examples: "Facial Wash, Toner, Serum, Moisturizer, Sunscreen",
     image: skincareCategory,
   },

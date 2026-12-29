@@ -10,6 +10,7 @@ interface BlogPost {
   author: string;
   date: string;
   image: ImageMetadata;
+  imageAlt: string;
   tags: string[];
 }
 
@@ -25,6 +26,7 @@ export const blogPosts: BlogPost[] = [
     author: `Tim ${siteConfig.name}`,
     date: "2026-06-20",
     image: blogImages.skincareGuide,
+    imageAlt: "Botol, pot, dan tube produk perawatan wajah",
     tags: ["brand skincare", "pemula", "bisnis skincare", "tips"],
   },
   {
@@ -38,6 +40,7 @@ export const blogPosts: BlogPost[] = [
     author: `Tim ${siteConfig.name}`,
     date: "2026-06-15",
     image: blogImages.maklonBenefit,
+    imageAlt: "Peneliti menggunakan mikroskop di laboratorium",
     tags: ["jasa maklon", "keunggulan", "skincare", "produksi"],
   },
   {
@@ -51,6 +54,7 @@ export const blogPosts: BlogPost[] = [
     author: `Tim ${siteConfig.name}`,
     date: "2026-06-10",
     image: blogImages.prosesMaklon,
+    imageAlt: "Mesin pengisi kemasan pada lini produksi",
     tags: ["alur maklon", "skincare", "proses produksi", "panduan"],
   },
   {
@@ -63,6 +67,7 @@ export const blogPosts: BlogPost[] = [
     author: `Tim ${siteConfig.name}`,
     date: "2026-06-05",
     image: blogImages.sertifikasi,
+    imageAlt: "Stempel dan pena di atas dokumen",
     tags: ["BPOM", "sertifikasi halal", "legalitas", "skincare"],
   },
   {
@@ -76,6 +81,7 @@ export const blogPosts: BlogPost[] = [
     author: `Tim ${siteConfig.name}`,
     date: "2026-05-28",
     image: blogImages.tipsMaklon,
+    imageAlt: "Dua orang membahas dokumen saat konsultasi",
     tags: ["tips", "memilih maklon", "partner bisnis", "skincare"],
   },
   {
@@ -89,6 +95,7 @@ export const blogPosts: BlogPost[] = [
     author: `Tim ${siteConfig.name}`,
     date: "2026-05-20",
     image: blogImages.trenSkincare,
+    imageAlt: "Botol, pot, dan tube produk perawatan wajah",
     tags: ["tren", "skincare 2026", "inovasi", "produk"],
   },
   {
@@ -102,6 +109,7 @@ export const blogPosts: BlogPost[] = [
     author: `Tim ${siteConfig.name}`,
     date: "2026-05-15",
     image: blogImages.modalBisnis,
+    imageAlt: "Sampel bahan formulasi di meja laboratorium",
     tags: ["modal", "bisnis skincare", "biaya maklon", "startup"],
   },
   {
@@ -115,6 +123,7 @@ export const blogPosts: BlogPost[] = [
     author: `Tim ${siteConfig.name}`,
     date: "2026-05-08",
     image: blogImages.edukasi,
+    imageAlt: "Peralatan gelas di rak laboratorium",
     tags: ["maklon", "brand owner", "model bisnis", "edukasi"],
   },
 ];

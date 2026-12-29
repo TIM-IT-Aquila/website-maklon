@@ -38,11 +38,11 @@ export const rdLabFaqs = [
   },
   {
     q: "Apakah saya bisa request bahan aktif khusus?",
-    a: "Ya. Tim R&D kami dapat meracik formula dengan bahan aktif pilihan Anda, selama memenuhi regulasi BPOM dan standar keamanan kosmetik.",
+    a: "Sebutkan bahan aktif yang Anda inginkan. Bahas kesesuaiannya dengan formula dan pilihan alternatif bila diperlukan.",
   },
   {
     q: "Apakah formula sudah teruji keamanannya?",
-    a: "Konfirmasikan kebutuhan uji stabilitas, mikrobiologi, dan iritasi untuk formula Anda kepada tim R&D.",
+    a: "Konfirmasikan kebutuhan uji stabilitas, mikrobiologi, dan iritasi untuk formula Anda saat konsultasi.",
   },
   {
     q: "Berapa kali revisi sampel yang diperbolehkan?",

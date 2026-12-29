@@ -3,7 +3,7 @@ services:
     build:
       context: .
       args:
-        SITE_ENV: ${SITE_ENV:-staging}
+        SITE_ENV: ${SITE_ENV:?Set SITE_ENV to staging or production}
     restart: unless-stopped
     expose:
       - 80

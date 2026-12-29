@@ -1,7 +1,7 @@
 import { legalDocuments } from "./images";
 export const patenBrandHero = {
   image: legalDocuments,
-  alt: "Dokumen legalitas merek, BPOM, dan sertifikasi halal skincare",
+  alt: "Ilustrasi peralatan laboratorium kosmetik",
 };
 
 export const legalPillars = [
@@ -9,15 +9,13 @@ export const legalPillars = [
     message: "Halo, saya ingin konsultasi pendaftaran HAKI / merek untuk produk skincare saya.",
     shortTitle: "HAKI / Merek",
     description:
-      "Pendaftaran merek ke DJKI, pengecekan nama, pemantauan permohonan, dan informasi tahapan penerbitan sertifikat.",
+      "Bahas pilihan nama dan pertanyaan yang perlu disiapkan sebelum mendaftarkan merek ke DJKI.",
     icon: "lucide:shield-check",
   },
   {
-    message:
-      "Halo, saya ingin konsultasi pengurusan izin edar BPOM (Nomor NA) untuk produk skincare saya.",
+    message: "Halo, saya ingin konsultasi persiapan notifikasi BPOM untuk produk skincare saya.",
     shortTitle: "BPOM / NA",
-    description:
-      "Pendampingan penyusunan dokumen dan pengujian untuk pengajuan notifikasi kosmetik.",
+    description: "Tanyakan kebutuhan dokumen dan hasil uji untuk pengajuan notifikasi kosmetik.",
     icon: "lucide:scroll-text",
   },
   {

@@ -4,7 +4,7 @@ Gunakan [pedoman kode](CODE_STYLE.md) saat mengubah kontrak. Di desain, satu kom
 
 ## Shell halaman
 
-`src/layouts/MainLayout.astro` menerima `title`, `description`, `article` opsional serta `socialImage`, `notFound` dan `showGlobalCta`. Halaman mengisi slot utama dengan landmark `main#konten`. Artikel menyertakan tanggal, penulis dan gambar untuk Open Graph dan BlogPosting.
+`src/layouts/MainLayout.astro` menerima `title`, `description`, `article` opsional serta `socialImage` dan `showGlobalCta`. Halaman mengisi slot utama dengan landmark `main#konten`. Artikel menyertakan tanggal, penulis, gambar dan `imageAlt`. Hanya path publik di `publication.ts` menerima metadata sosial dan JSON-LD.
 
 | Komponen di `src/components` | Kontrak                                                                                                                                                    |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -43,11 +43,11 @@ export { factoryProduction, legalDocuments, researchLab, skincareCategory, skinc
 
 // All social sources can be cropped to 1200 x 630 without enlarging.
 export const socialImages = {
-  skincare: skincareCategory,
-  bodycare,
-  haircare,
-  babycare,
-  formulation: resetFormulasi,
-  packaging: factoryImages.packaging,
+  skincare: { image: skincareCategory, alt: "Botol, pot, dan tube produk perawatan wajah" },
+  bodycare: { image: bodycare, alt: "Botol pompa, pot krim, dan tube perawatan tubuh" },
+  haircare: { image: haircare, alt: "Rangkaian sampo dan perawatan rambut dalam botol dan pot" },
+  babycare: { image: babycare, alt: "Botol dan pot produk perawatan bayi dengan tutup putih" },
+  formulation: { image: resetFormulasi, alt: "Sampel bahan formulasi di meja laboratorium" },
+  packaging: { image: factoryImages.packaging, alt: "Deretan botol di area pengemasan" },
 };
 export { babycare, bodycare, haircare };

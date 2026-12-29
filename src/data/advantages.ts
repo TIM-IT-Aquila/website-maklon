@@ -2,8 +2,8 @@ import { minimumOrder } from "./site";
 export const advantages = [
   {
     icon: "lucide:factory",
-    title: "Layanan Lengkap",
-    desc: "Semua proses dari konsep hingga produk jadi dalam satu tempat tanpa ribet.",
+    title: "OEM dan ODM",
+    desc: "Mulai dari formula sendiri atau pilih konsep produk yang tersedia.",
   },
   {
     icon: "lucide:flask-conical",
@@ -12,7 +12,7 @@ export const advantages = [
   },
   {
     icon: "lucide:scroll-text",
-    title: "Bantuan BPOM & Halal",
+    title: "Persiapan BPOM & Halal",
     desc: "Konsultasikan persiapan dokumen untuk produk Anda.",
   },
   {
@@ -23,6 +23,6 @@ export const advantages = [
   {
     icon: "lucide:microscope",
     title: "Riset dan Pengembangan",
-    desc: "Diskusikan pilihan bahan dan uji formula bersama tim R&D.",
+    desc: "Diskusikan pilihan bahan dan kebutuhan uji formula.",
   },
 ];

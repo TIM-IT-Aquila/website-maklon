@@ -30,12 +30,31 @@ jobs:
         env:
           SITE_ENV: production
         run: bun run build && bun run test
-      - run: docker compose config --quiet
-      - run: docker build --build-arg SITE_ENV=production -t website-maklon:ci .
-      - name: Test Nginx
+      - name: Reject missing or invalid Docker build mode
         run: |
-          docker run --rm -d --name maklon-ci -p 127.0.0.1:8080:80 website-maklon:ci
-          trap 'docker stop maklon-ci' EXIT
-          docker exec maklon-ci nginx -t
-          node tests/nginx.mjs http://127.0.0.1:8080
-          CHROME_BIN="$(command -v google-chrome)" node tests/browser.mjs http://127.0.0.1:8080
+          reject_build() {
+            if docker build --progress=plain "$@" . >"$RUNNER_TEMP/build.log" 2>&1; then exit 1; fi
+            grep -E '^[#0-9. ]+Set SITE_ENV to staging or production' "$RUNNER_TEMP/build.log"
+          }
+          reject_build
+          reject_build --build-arg SITE_ENV=prod
+      - name: Test both images and Docker health checks
+        run: |
+          trap 'docker rm -f maklon-ci || true' EXIT
+          for mode in staging production; do
+            SITE_ENV="$mode" docker compose config --quiet
+            docker build --build-arg SITE_ENV="$mode" -t website-maklon:ci .
+            docker run --rm -d --name maklon-ci -p 127.0.0.1:8080:80 website-maklon:ci
+            for attempt in {1..45}; do
+              status=$(docker inspect --format '{{.State.Health.Status}}' maklon-ci)
+              if [ "$status" = healthy ]; then break; fi
+              sleep 1
+            done
+            test "$status" = healthy
+            docker exec maklon-ci nginx -t
+            node tests/nginx.mjs http://127.0.0.1:8080 "$mode"
+            if [ "$mode" = production ]; then
+              CHROME_BIN="$(command -v google-chrome)" node tests/browser.mjs http://127.0.0.1:8080
+            fi
+            docker stop maklon-ci
+          done
