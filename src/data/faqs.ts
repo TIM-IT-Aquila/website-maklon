@@ -5,15 +5,15 @@ export const faqs = [
   },
   {
     q: "Berapa minimal MOQ (Minimum Order Quantity)?",
-    a: "MOQ kami fleksibel, mulai dari 500 pcs untuk produk tertentu. Kami akan sesuaikan dengan kebutuhan dan budget Anda.",
+    a: "Jumlah pesanan minimum bergantung pada jenis produk dan kemasan. Hubungi tim kami untuk memastikan MOQ yang sesuai.",
   },
   {
     q: "Apakah bisa bantu pengurusan BPOM?",
-    a: "Tentu! Kami membantu proses pendaftaran BPOM untuk produk Anda. Tim legal kami akan mengurus dokumen dan persyaratan yang diperlukan.",
+    a: "Konsultasikan persiapan dokumen untuk pengajuan notifikasi kosmetik ke BPOM.",
   },
   {
     q: "Apakah bisa bantu sertifikasi Halal?",
-    a: "Ya, kami bekerja sama dengan lembaga sertifikasi halal terpercaya untuk mengurus kehalalan produk Anda.",
+    a: "Kami dapat mendampingi persiapan dokumen halal. Tanyakan cakupan layanan saat konsultasi.",
   },
   {
     q: "Apakah bisa request formula custom?",
@@ -21,7 +21,7 @@ export const faqs = [
   },
   {
     q: "Berapa lama proses produksi?",
-    a: "Estimasi waktu produksi 2-4 minggu tergantung jenis produk dan jumlah pesanan. Proses lebih cepat untuk produk yang sudah memiliki formula standar.",
+    a: "Jadwal produksi bergantung pada jenis produk, jumlah pesanan, dan kesiapan formula. Minta estimasi saat konsultasi.",
   },
   {
     q: "Apakah bisa buat sample dulu?",

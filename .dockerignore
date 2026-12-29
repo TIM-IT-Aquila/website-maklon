@@ -8,3 +8,9 @@ dist
 AGENTS.md
 CLAUDE.md
 .commandcode
+
+.env*
+.github
+docs
+tests
+src/assets/sertifikat

@@ -1,49 +1,47 @@
+import { legalDocuments } from "./images";
 export const halalHero = {
-  image: "/assets/hero-home/legaldokument.jpg",
-  alt: "Dokumen legalitas dan sertifikasi halal produk skincare Magna",
+  image: legalDocuments,
+  alt: "Dokumen legalitas dan sertifikasi halal produk skincare",
 };
 
 export const halalBadges = ["BPJPH", "SJPH", "SIHALAL"] as const;
 
 export const halalGuarantees = [
   {
-    id: "ingredients",
     icon: "lucide:leaf",
-    title: "Bahan Baku 100% Halal",
-    desc: "Semua ingredien bersertifikat resmi dan bebas kandungan non-halal.",
+    title: "Pemeriksaan Bahan Baku",
+    desc: "Dokumen pendukung bahan aktif dan bahan penolong.",
     detail:
-      "Setiap bahan aktif, penstabil tekstur, pewangi, dan bahan penolong diverifikasi sertifikat halalnya. Kami hanya menggunakan supplier terdaftar BPJPH dan menolak bahan berstatus syubhat atau haram.",
+      "Diskusikan asal bahan aktif, pewangi, dan bahan penolong serta dokumen halal dari pemasok.",
   },
   {
-    id: "facility",
     icon: "lucide:factory",
-    title: "Fasilitas Produksi Higienis",
-    desc: "Pabrik memenuhi standar SJPH untuk mencegah kontaminasi silang.",
+    title: "Proses Produksi",
+    desc: "Konsultasi terkait SJPH dan pencegahan kontaminasi silang.",
     detail:
-      "Alur produksi dirancang dengan zona terpisah, sanitasi berkala, dan prosedur pencegahan kontaminasi silang. Mesin, peralatan, dan area penyimpanan diaudit agar sesuai Sistem Jaminan Produk Halal (SJPH).",
+      "Tanyakan prosedur sanitasi, penyimpanan dan pencegahan kontaminasi silang di fasilitas produksi.",
   },
   {
-    id: "legal",
     icon: "lucide:scroll-text",
-    title: "Pengurusan Full Service",
-    desc: "Pendaftaran BPJPH hingga sertifikat halal resmi atas nama merek klien.",
+    title: "Pengajuan Sertifikasi",
+    desc: "Pendampingan pengajuan dokumen sertifikasi halal produk.",
     detail:
-      "Tim legalitas kami menyiapkan dokumen formula, SJPH, dan berkas SIHALAL. Proses diawasi dari audit dokumen, pemeriksaan LPH, sidang fatwa, hingga sertifikat halal resmi terbit atas nama brand Anda.",
+      "Tim kami dapat membantu membahas persiapan dokumen formula, SJPH, serta pengajuan melalui SIHALAL.",
   },
 ] as const;
 
 export const halalFaqs = [
   {
     q: "Apakah produk skincare wajib bersertifikat halal?",
-    a: "Ya. Berdasarkan regulasi Indonesia, produk kosmetik diwajibkan memiliki sertifikat halal secara bertahap. Segera urus sejak awal agar brand Anda siap masuk ritel modern dan marketplace.",
+    a: "Konfirmasikan ketentuan yang berlaku untuk kategori produk dan waktu edar Anda kepada BPJPH.",
   },
   {
     q: "Berapa lama proses sertifikasi halal?",
-    a: "Estimasi 2–4 bulan, tergantung kelengkapan dokumen, jadwal audit LPH, dan antrian sidang fatwa. Dengan dokumen rapi, proses bisa lebih efisien.",
+    a: "Waktu proses bergantung pada kesiapan dokumen dan jadwal audit. Tanyakan estimasi terbaru saat konsultasi.",
   },
   {
-    q: "Apakah Magna mendampingi dari awal hingga sertifikat terbit?",
-    a: "Ya. Kami mendampingi penuh — audit dokumen formula, pengajuan SIHALAL, koordinasi LPH, hingga sertifikat halal resmi terbit atas nama merek Anda.",
+    q: "Apakah tim Anda mendampingi dari awal hingga sertifikat terbit?",
+    a: "Diskusikan lingkup pendampingan, mulai dari penyiapan berkas hingga tindak lanjut pengajuan.",
   },
   {
     q: "Apa saja yang diaudit dalam sertifikasi halal?",

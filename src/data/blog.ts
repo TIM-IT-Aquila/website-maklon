@@ -1,6 +1,7 @@
+import { siteConfig } from "./site";
 import { blogImages } from "./images";
 
-export interface BlogPost {
+interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
@@ -8,37 +9,34 @@ export interface BlogPost {
   category: string;
   author: string;
   date: string;
-  readTime: string;
-  image: string;
+  image: ImageMetadata;
   tags: string[];
 }
 
 export const blogPosts: BlogPost[] = [
   {
     slug: "panduan-memulai-brand-skincare",
-    title: "Panduan Lengkap Memulai Brand Skincare untuk Pemula",
+    title: "Memulai Brand Skincare untuk Pemula",
     excerpt:
-      "Ingin memulai brand skincare sendiri? Simak panduan lengkap dari riset pasar, pemilihan produk, hingga strategi branding untuk pemula.",
+      "Mulailah dari riset pasar, konsep merek, dan pilihan produk untuk calon pengguna Anda.",
     content:
       "Memulai brand skincare sendiri kini semakin mudah dengan adanya jasa maklon. Langkah pertama yang perlu dilakukan adalah riset pasar untuk memahami kebutuhan konsumen. Selanjutnya, tentukan konsep brand dan produk unggulan yang ingin dibuat. Dengan bantuan maklon, Anda bisa mewujudkan produk berkualitas tanpa perlu memiliki pabrik sendiri.",
     category: "Panduan Bisnis",
-    author: "Tim Magna",
+    author: `Tim ${siteConfig.name}`,
     date: "2026-06-20",
-    readTime: "5 menit",
     image: blogImages.skincareGuide,
     tags: ["brand skincare", "pemula", "bisnis skincare", "tips"],
   },
   {
     slug: "keunggulan-jasa-maklon",
-    title: "5 Keunggulan Menggunakan Jasa Maklon untuk Brand Skincare",
+    title: "Keunggulan Menggunakan Jasa Maklon untuk Brand Skincare",
     excerpt:
-      "Kenapa banyak brand skincare memilih jasa maklon? Berikut lima keunggulan utama yang bisa Anda dapatkan.",
+      "Bagaimana jasa maklon membantu pemilik merek menyiapkan formula dan mengelola produksi?",
     content:
-      "Jasa maklon menjadi solusi populer bagi pelaku bisnis skincare karena berbagai keunggulan. Mulai dari eficiensi biaya produksi, akses ke formulasi profesional, hingga kemudahan perizinan BPOM dan sertifikasi halal. Dengan maklon, brand owner bisa fokus pada pengembangan merek dan pemasaran tanpa repot urusan produksi.",
+      "Jasa maklon menjadi solusi populer bagi pelaku bisnis skincare karena berbagai keunggulan. Mulai dari efisiensi biaya produksi, akses ke formulasi profesional, hingga kemudahan perizinan BPOM dan sertifikasi halal. Dengan maklon, brand owner bisa fokus pada pengembangan merek dan pemasaran tanpa repot urusan produksi.",
     category: "Layanan Maklon",
-    author: "Tim Magna",
+    author: `Tim ${siteConfig.name}`,
     date: "2026-06-15",
-    readTime: "4 menit",
     image: blogImages.maklonBenefit,
     tags: ["jasa maklon", "keunggulan", "skincare", "produksi"],
   },
@@ -50,23 +48,20 @@ export const blogPosts: BlogPost[] = [
     content:
       "Proses maklon skincare dimulai dari konsultasi kebutuhan, dilanjutkan dengan pengembangan formula oleh tim R&D, pembuatan sample, uji stabilitas, produksi massal, quality control, hingga pengemasan dan pengiriman. Setiap tahap dilakukan dengan standar mutu tinggi untuk memastikan produk terbaik.",
     category: "Panduan Bisnis",
-    author: "Tim Magna",
+    author: `Tim ${siteConfig.name}`,
     date: "2026-06-10",
-    readTime: "6 menit",
     image: blogImages.prosesMaklon,
     tags: ["alur maklon", "skincare", "proses produksi", "panduan"],
   },
   {
     slug: "pentingnya-sertifikasi-bpom",
-    title: "Pentingnya Sertifikasi BPOM dan Halal untuk Produk Skincare",
-    excerpt:
-      "Sertifikasi BPOM dan Halal bukan sekadar legalitas, tapi juga meningkatkan kepercayaan konsumen pada brand Anda.",
+    title: "Notifikasi BPOM dan Sertifikasi Halal untuk Produk Skincare",
+    excerpt: "Apa yang perlu Anda tanyakan saat mempersiapkan dokumen produk skincare?",
     content:
-      "Setiap produk skincare yang beredar di Indonesia wajib memiliki izin BPOM. Selain itu, sertifikasi Halal juga semakin penting mengingat mayoritas konsumen Indonesia adalah muslim. Kedua sertifikasi ini tidak hanya memenuhi regulasi, tetapi juga menjadi nilai jual yang meningkatkan kepercayaan konsumen terhadap brand Anda.",
+      "Periksa ketentuan BPOM untuk produk skincare yang akan Anda edarkan. Selain itu, sertifikasi Halal juga semakin penting mengingat mayoritas konsumen Indonesia adalah muslim. Konfirmasikan persyaratan dan dokumen yang berlaku pada instansi terkait.",
     category: "Regulasi",
-    author: "Tim Magna",
+    author: `Tim ${siteConfig.name}`,
     date: "2026-06-05",
-    readTime: "4 menit",
     image: blogImages.sertifikasi,
     tags: ["BPOM", "sertifikasi halal", "legalitas", "skincare"],
   },
@@ -78,9 +73,8 @@ export const blogPosts: BlogPost[] = [
     content:
       "Memilih jasa maklon yang tepat sangat penting untuk kesuksesan brand Anda. Perhatikan faktor seperti track record, fasilitas produksi, portofolio produk, minimal order, layanan R&D, serta kecepatan respon. Pastikan juga partner maklon Anda memiliki sertifikasi CPKB, BPOM, dan Halal yang lengkap.",
     category: "Tips",
-    author: "Tim Magna",
+    author: `Tim ${siteConfig.name}`,
     date: "2026-05-28",
-    readTime: "5 menit",
     image: blogImages.tipsMaklon,
     tags: ["tips", "memilih maklon", "partner bisnis", "skincare"],
   },
@@ -92,9 +86,8 @@ export const blogPosts: BlogPost[] = [
     content:
       "Tahun 2026 membawa tren skincare baru seperti clean beauty, personalisasi produk, penggunaan bahan alami, hingga sustainable packaging. Brand owner perlu mengikuti tren ini untuk menciptakan produk yang sesuai dengan permintaan pasar. Maklon yang terpercaya dapat membantu mewujudkan inovasi produk sesuai tren terkini.",
     category: "Tren",
-    author: "Tim Magna",
+    author: `Tim ${siteConfig.name}`,
     date: "2026-05-20",
-    readTime: "4 menit",
     image: blogImages.trenSkincare,
     tags: ["tren", "skincare 2026", "inovasi", "produk"],
   },
@@ -102,13 +95,12 @@ export const blogPosts: BlogPost[] = [
     slug: "modal-memulai-brand-skincare",
     title: "Berapa Modal untuk Memulai Brand Skincare dengan Sistem Maklon?",
     excerpt:
-      "Simak estimasi modal yang dibutuhkan untuk memulai brand skincare menggunakan jasa maklon, dari skala kecil hingga menengah.",
+      "Kenali komponen biaya yang perlu diperhitungkan sebelum meminta estimasi modal maklon skincare.",
     content:
-      "Banyak yang mengira memulai brand skincare butuh modal besar. Nyatanya, dengan sistem maklon Anda bisa memulai dengan modal yang lebih terjangkau. Biaya utama meliputi formulasi dan sampling, produksi batch pertama, kemasan, perizinan BPOM dan Halal, serta biaya branding dan pemasaran. Dengan perencanaan matang, modal mulai dari puluhan juta sudah bisa memulai.",
+      "Banyak yang mengira memulai brand skincare butuh modal besar. Nyatanya, dengan sistem maklon Anda bisa memulai dengan modal yang lebih terjangkau. Biaya utama meliputi formulasi dan sampling, produksi batch pertama, kemasan, perizinan BPOM dan Halal, serta biaya branding dan pemasaran. Mintalah rincian biaya sesuai kebutuhan produk dan jumlah pesanan.",
     category: "Panduan Bisnis",
-    author: "Tim Magna",
+    author: `Tim ${siteConfig.name}`,
     date: "2026-05-15",
-    readTime: "6 menit",
     image: blogImages.modalBisnis,
     tags: ["modal", "bisnis skincare", "biaya maklon", "startup"],
   },
@@ -120,9 +112,8 @@ export const blogPosts: BlogPost[] = [
     content:
       "Maklon adalah perusahaan yang memproduksi produk atas nama brand lain, sedangkan brand owner adalah pihak yang memiliki merek dan memasarkan produk. Dalam kemitraan ini, brand owner fokus pada branding dan penjualan, sementara maklon menangani produksi. Model ini sangat cocok untuk pengusaha yang ingin fokus pada pengembangan merek tanpa repot urusan manufaktur.",
     category: "Edukasi",
-    author: "Tim Magna",
+    author: `Tim ${siteConfig.name}`,
     date: "2026-05-08",
-    readTime: "3 menit",
     image: blogImages.edukasi,
     tags: ["maklon", "brand owner", "model bisnis", "edukasi"],
   },

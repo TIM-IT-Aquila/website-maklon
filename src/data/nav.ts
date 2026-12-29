@@ -1,22 +1,44 @@
-export interface NavDropdownItem {
-  label: string;
-  href: string;
-  description?: string;
-  icon?: string;
-}
+type NavItem =
+  | { label: string; href: string; children?: never; id?: never }
+  | {
+      id: "company" | "services";
+      label: string;
+      href?: never;
+      children: { label: string; href: string; description: string; icon: string }[];
+    };
 
-export interface NavItem {
-  id?: "company" | "services";
-  label: string;
-  href?: string;
-  children?: NavDropdownItem[];
-}
+export const serviceLinks = [
+  {
+    label: "OEM / ODM",
+    href: "/oem-odm",
+    description: "Pilihan formula dan kemasan untuk merek Anda",
+    icon: "mdi:factory",
+  },
+  {
+    label: "R&D",
+    href: "/research-development",
+    description: "Riset bahan dan pengujian formula",
+    icon: "mdi:flask",
+  },
+  {
+    label: "Merek & Paten",
+    href: "/paten-brand",
+    description: "Konsultasi merek dan notifikasi BPOM",
+    icon: "mdi:file-certificate",
+  },
+  {
+    label: "Halal",
+    href: "/halal",
+    description: "Persiapan sertifikasi halal produk",
+    icon: "mdi:check-circle",
+  },
+];
 
 export const navItems: NavItem[] = [
-  { label: "Home", href: "/" },
+  { label: "Beranda", href: "/" },
   {
     id: "company",
-    label: "About Us",
+    label: "Tentang Kami",
     children: [
       {
         label: "Perusahaan",
@@ -36,39 +58,21 @@ export const navItems: NavItem[] = [
         description: "Tahapan proses maklon",
         icon: "mdi:sign-direction",
       },
-      
     ],
   },
   {
     id: "services",
-    label: "Services",
-    children: [
-      {
-        label: "OEM / ODM",
-        href: "/oem-odm",
-        description: "Jasa maklon skincare",
-        icon: "mdi:factory",
-      },
-      {
-        label: "R&D",
-        href: "/research-development",
-        description: "Research & product development",
-        icon: "mdi:flask",
-      },
-      {
-        label: "Merek & Paten",
-        href: "/paten-brand",
-        description: "Pendaftaran merek & HKI",
-        icon: "mdi:file-certificate",
-      },
-      {
-        label: "Halal",
-        href: "/halal",
-        description: "Sertifikasi halal produk",
-        icon: "mdi:check-circle",
-      },
-    ],
+    label: "Layanan",
+    children: serviceLinks,
   },
-  { label: "Products", href: "/products" },
-  { label: "Contact", href: "/contact"},
+  { label: "Produk", href: "/products" },
+  { label: "Kontak", href: "/contact" },
+];
+
+export const footerLinks = [
+  { label: "Layanan", href: "/services" },
+  { label: "Portofolio", href: "/portofolio" },
+  { label: "CSR", href: "/csr" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Blog", href: "/blog" },
 ];

@@ -1,7 +1,6 @@
 services:
   web:
     build: .
-    container_name: tollmanufacturing-web
     restart: unless-stopped
     expose:
       - 80

@@ -1,94 +1,51 @@
-// =============================================================================
-// LIBRARY FOTO TERPUSAT — Magna
-// =============================================================================
-
-// --- HERO & BANNER (landscape 16:9) ---
-export const heroImages = {
-  laboratium: "/assets/hero-home/laboratium.jpg",
-  ruangqc: "/assets/hero-home/ruangqc.jpg",
-  liniproduksi: "/assets/hero-home/liniproduksi.jpg",
-  areapengemasan: "/assets/hero-home/areapengemasan.jpg",
-  ruangsampling: "/assets/hero-home/ruangsampling.jpg",
-  gudangbahanbaku: "/assets/hero-home/gudangbahanbaku.jpg",
-};
-
-// --- LAB & FACTORY (4:3 ratio) ---
+import desainLegalitas from "../assets/desain legalitas.jpg";
+import areaPengemasan from "../assets/hero-home/areapengemasan.jpg";
+import factoryProduction from "../assets/hero-home/factoryproduction.jpg";
+import gudangBahanBaku from "../assets/hero-home/gudangbahanbaku.jpg";
+import lab from "../assets/hero-home/lab.jpg";
+import laboratorium from "../assets/hero-home/laboratium.jpg";
+import researchLab from "../assets/hero-home/labreserch.jpg";
+import legalDocuments from "../assets/hero-home/legaldokument.jpg";
+import liniProduksi from "../assets/hero-home/liniproduksi.jpg";
+import ruangQC from "../assets/hero-home/ruangqc.jpg";
+import ruangSampling from "../assets/hero-home/ruangsampling.jpg";
+import skincareProduction from "../assets/hero-home/skincareproduction.jpg";
+import skincareCategory from "../assets/kategori/skincare.png";
+import konsultasiKonsep from "../assets/konsultasi konsep.jpg";
+import portofolio1 from "../assets/portofolio/portofolio1.png";
+import portofolio2 from "../assets/portofolio/portofolio2.png";
+import portofolio3 from "../assets/portofolio/portofolio3.png";
+import portofolio4 from "../assets/portofolio/portofolio4.jpg";
+import resetFormulasi from "../assets/reset formulasi.jpg";
 export const factoryImages = {
-  laboratium: "/assets/hero-home/laboratium.jpg",
-  ruangqc: "/assets/hero-home/ruangqc.jpg",
-  liniproduksi: "/assets/hero-home/liniproduksi.jpg",
-  areapengemasan: "/assets/hero-home/areapengemasan.jpg",
-  ruangsampling: "/assets/hero-home/ruangsampling.jpg",
-  gudangbahanbaku: "/assets/hero-home/gudangbahanbaku.jpg",
-  labResearch: "/assets/hero-home/labreserch.jpg",
-  productionLine: "/assets/hero-home/factoryproduction.jpg",
-  qualityControl: "/assets/hero-home/labreserch.jpg",
-  samplingRoom: "/assets/hero-home/skincarelab.jpg",
-  packagingArea: "/assets/hero-home/factoryproduction.jpg",
-  formulasiLab: "/assets/hero-home/labreserch.jpg",
-  mikrobiologi: "/assets/hero-home/labreserch.jpg",
-  bahanBaku: "/assets/hero-home/factoryproduction.jpg",
+  laboratium: laboratorium,
+  ruangqc: ruangQC,
+  liniproduksi: liniProduksi,
+  areapengemasan: areaPengemasan,
+  ruangsampling: ruangSampling,
+  gudangbahanbaku: gudangBahanBaku,
+  labResearch: researchLab,
+  productionLine: factoryProduction,
+  lab,
 };
 
-// --- PROSES MAKLON (16:9, untuk interactive slider) ---
-export const processImages = {
-  konsultasi: "/assets/hero-home/skincarelab.jpg",
-  riset: "/assets/hero-home/labreserch.jpg",
-  sample: "/assets/hero-home/labreserch.jpg",
-  revisi: "/assets/hero-home/skincarelab.jpg",
-  desain: "/assets/hero-home/skincareproduction.jpg",
-  legalitas: "/assets/hero-home/legaldokument.jpg",
-  produksi: "/assets/hero-home/factoryproduction.jpg",
-  qc: "/assets/hero-home/labreserch.jpg",
-  pengiriman: "/assets/hero-home/factoryproduction.jpg",
-};
-
-// --- KATEGORI PRODUK (square) ---
-// Disesuaikan dengan kategori produk yang ada di products.ts
-export const categoryImages = [
-  { name: "Skincare", image: "/assets/kategori/skincare.png" },
-  { name: "Body Care", image: "/assets/kategori/bodycare.png" },
-  { name: "Hair Care", image: "/assets/kategori/haircare.png" },
-  { name: "Oral Care Collection", image: "/assets/produk/Oral-Care-Collection.jpg" },
-  { name: "Baby & Kids Care", image: "/assets/kategori/babycare.png" },
-  { name: "Fragrance Collection", image: "/assets/produk/Fragrance-Collection.jpg" },
-  { name: "Spa & Wellness", image: "/assets/produk/body-mask.jpg" },
-  { name: "Makeup", image: "/assets/produk/serum.png" },
-];
-
-// --- BLOG / ARTIKEL (16:9 landscape) ---
 export const blogImages = {
-  skincareGuide: "/assets/kategori/skincare.png",
-  maklonBenefit: "/assets/hero-home/factoryproduction.jpg",
-  prosesMaklon: "/assets/hero-home/skincarelab.jpg",
-  sertifikasi: "/assets/desain legalitas.jpg",
-  tipsMaklon: "/assets/konsultasi konsep.jpg",
-  trenSkincare: "/assets/kategori/skincare.png",
-  modalBisnis: "/assets/reset formulasi.jpg",
-  edukasi: "/assets/hero-home/labreserch.jpg",
+  skincareGuide: skincareCategory,
+  maklonBenefit: factoryProduction,
+  prosesMaklon: factoryImages.liniproduksi,
+  sertifikasi: desainLegalitas,
+  tipsMaklon: konsultasiKonsep,
+  trenSkincare: skincareCategory,
+  modalBisnis: resetFormulasi,
+  edukasi: researchLab,
 };
 
 // --- PORTOFOLIO / BRAND (4:3) ---
 export const portfolioImages = {
-  skincareBrand: "/assets/portofolio/portofolio1.png",
-  bodycareBrand: "/assets/portofolio/portofolio2.png",
-  babycareBrand: "/assets/portofolio/portofolio3.png",
-  haircareBrand: "/assets/portofolio/portofolio4.jpg",
+  skincareBrand: portofolio1,
+  bodycareBrand: portofolio2,
+  babycareBrand: portofolio3,
+  haircareBrand: portofolio4,
 };
 
-// --- SERTIFIKASI / LEGALITAS -------------------------------------------------
-export const certificationImages = {
-  bpom: "/assets/sertifikat/BPOM.png",
-  halal: "/assets/sertifikat/HALALL.png",
-  cpkb: "/assets/sertifikat/CKPB-NEW.png",
-  iso: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=600&q=80",
-  hki: "/assets/sertifikat/HAKI.png",
-};
-
-// --- ABOUT / COMPANY (4:3) ---
-export const companyImages = {
-  office: "/assets/hero-home/skincarelab.jpg",
-  team: "/assets/hero-home/skincareproduction.jpg",
-  building: "/assets/hero-home/factoryproduction.jpg",
-  labTeam: "/assets/hero-home/labreserch.jpg",
-};
+export { factoryProduction, legalDocuments, researchLab, skincareCategory, skincareProduction };

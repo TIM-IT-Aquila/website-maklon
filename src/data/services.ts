@@ -1,30 +1,30 @@
+import babycare from "../assets/kategori/babycare.png";
+import bodycare from "../assets/kategori/bodycare.png";
+import haircare from "../assets/kategori/haircare.png";
+import { skincareCategory } from "./images";
 export const services = [
   {
     title: "Maklon Skincare",
     desc: "Produksi berbagai produk perawatan kulit wajah dan tubuh dengan formula terkini.",
     examples: "Facial Wash, Toner, Serum, Moisturizer, Sunscreen",
-    icon: "lucide:droplet",
-    image: "/assets/kategori/skincare.png",
+    image: skincareCategory,
   },
   {
     title: "Maklon Bodycare",
     desc: "Solusi lengkap untuk lini perawatan tubuh dari lotion hingga scrub.",
     examples: "Body Lotion, Body Scrub, Body Wash, Hand Cream",
-    icon: "lucide:sparkles",
-    image: "/assets/kategori/bodycare.png",
+    image: bodycare,
   },
   {
     title: "Maklon Haircare",
-    desc: "Produk perawatan rambut dengan formula yang aman dan efektif.",
+    desc: "Produk perawatan rambut dengan pilihan formula sesuai kebutuhan.",
     examples: "Shampoo, Conditioner, Hair Mask, Hair Serum",
-    icon: "lucide:scissors",
-    image: "/assets/kategori/haircare.png",
+    image: haircare,
   },
   {
     title: "Maklon Baby Care",
-    desc: "Produk perawatan bayi yang aman, lembut, dan sudah teruji dermatologis.",
+    desc: "Pengembangan produk perawatan bayi sesuai kebutuhan merek Anda.",
     examples: "Baby Lotion, Baby Wash, Baby Oil, Baby Cream",
-    icon: "lucide:baby",
-    image: "/assets/kategori/babycare.png",
+    image: babycare,
   },
 ];

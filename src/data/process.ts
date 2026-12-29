@@ -1,112 +1,81 @@
-export type ProcessImageKey =
-  | "konsultasi"
-  | "riset"
-  | "sample"
-  | "revisi"
-  | "desain"
-  | "legalitas"
-  | "produksi"
-  | "qc"
-  | "pengiriman";
-
-export interface ProcessStep {
-  step: number;
-  title: string;
-  icon: string;
-  desc: string;
-  detail: string;
-  imageKey: ProcessImageKey;
-}
-
-export const processSteps: ProcessStep[] = [
+export const processSteps = [
   {
     step: 1,
     title: "Konsultasi Konsep",
     icon: "lucide:message-circle",
-    desc: "Diskusikan ide produk, konsep, dan target pasar yang diinginkan.",
+    desc: "Diskusikan ide produk dan target pasarnya.",
     detail:
-      "Tim konsultan kami akan menggali visi brand Anda — dari jenis produk, target konsumen, hingga posisi harga. Konsultasi ini GRATIS dan tanpa komitmen. Anda cukup membawa ide, kami bantu formulasikan menjadi brief produksi yang siap dieksekusi.",
-    imageKey: "konsultasi",
+      "Siapkan gambaran jenis produk, calon pengguna, kisaran harga, dan contoh produk acuan untuk dibahas saat konsultasi.",
   },
   {
     step: 2,
     title: "Riset & Formulasi",
     icon: "lucide:flask-conical",
-    desc: "Tim R&D meriset dan mengembangkan formula sesuai kebutuhan.",
-    detail:
-      "Laboratorium R&D kami menganalisis tren pasar terkini dan mengembangkan formula eksklusif untuk brand Anda. Setiap bahan baku dipilih berdasarkan keamanan, stabilitas, dan efektivitas — memastikan produk Anda unggul di pasaran.",
-    imageKey: "riset",
+    desc: "Tentukan karakter formula bersama tim R&D.",
+    detail: "Bahas pilihan bahan, tekstur, aroma, dan kebutuhan pengujian sesuai konsep produk.",
   },
   {
     step: 3,
-    title: "Pembuatan Sample",
+    title: "Pembuatan Sampel",
     icon: "lucide:beaker",
-    desc: "Sample produk dibuat untuk evaluasi sebelum produksi massal.",
+    desc: "Evaluasi sampel sebelum produksi massal.",
     detail:
-      "Setelah formula disetujui, kami membuat sample dalam batch kecil. Anda bisa mencoba langsung tekstur, aroma, dan performa produk. Tahap ini krusial untuk memastikan ekspektasi Anda terpenuhi sebelum naik ke skala produksi.",
-    imageKey: "sample",
+      "Periksa tekstur, warna, dan aroma sampel. Catat bagian yang sudah sesuai serta hal yang perlu diubah.",
   },
   {
     step: 4,
-    title: "Revisi Sample",
+    title: "Revisi Sampel",
     icon: "lucide:refresh-cw",
-    desc: "Sample direvisi hingga sesuai dengan keinginan brand Anda.",
+    desc: "Sampaikan perubahan yang Anda inginkan.",
     detail:
-      "Feedback Anda adalah prioritas. Tim R&D akan merevisi formula, aroma, warna, atau tekstur hingga produk benar-benar sesuai standar yang Anda inginkan. Tidak ada biaya tambahan untuk revisi dalam batas wajar — kami berkomitmen pada kepuasan Anda.",
-    imageKey: "revisi",
+      "Sepakati batas revisi, biaya, dan waktu pengerjaan bersama tim sebelum melanjutkan ke sampel berikutnya.",
   },
   {
     step: 5,
     title: "Pengujian",
     icon: "lucide:flask-conical",
-    desc: "Formula diuji untuk memastikan kualitas, keamanan, dan kestabilannya.",
+    desc: "Tentukan pengujian yang dibutuhkan produk.",
     detail:
-      "Formula melalui pengujian dasar seperti pH, stabilitas, dan kompatibilitas kemasan sebelum dilanjutkan ke tahap berikutnya. Hasilnya memastikan produk siap dikembangkan sesuai standar kualitas.",
-    imageKey: "desain",
+      "Tanyakan ruang lingkup uji, misalnya pH, stabilitas, atau kompatibilitas kemasan, serta cara membaca hasilnya.",
   },
   {
     step: 6,
     title: "Desain Kemasan",
     icon: "lucide:palette",
-    desc: "Kemasan dirancang sesuai konsep dan identitas brand Anda.",
+    desc: "Pilih bentuk kemasan dan rancangan label.",
     detail:
-      "Tim desain kami akan mengembangkan konsep kemasan — dari pemilihan material botol/jar, desain label, hingga mockup 3D. Kami pastikan kemasan tidak hanya estetik tapi juga fungsional dan compliant dengan regulasi BPOM.",
-    imageKey: "desain",
+      "Diskusikan bahan botol atau jar, desain label, contoh kemasan, dan informasi produk yang perlu dicantumkan.",
   },
   {
     step: 7,
     title: "Pengurusan Legalitas",
     icon: "lucide:file-text",
-    desc: "BPOM, Halal, HKI, dan dokumen legal lain diurus tim kami.",
+    desc: "Identifikasi dokumen yang diperlukan.",
     detail:
-      "Kami menangani seluruh proses legalitas dari A-Z: notifikasi BPOM, sertifikasi Halal MUI, uji laboratorium, hingga pendaftaran HKI merek. Anda fokus membangun brand, birokrasi kami yang urus. Semua dokumen legal diserahkan lengkap.",
-    imageKey: "legalitas",
+      "Tim kami mendampingi persiapan dokumen untuk notifikasi BPOM, sertifikasi halal, uji laboratorium, dan pendaftaran merek. Konfirmasikan cakupan layanan sesuai produk Anda.",
   },
   {
     step: 8,
     title: "Produksi Massal",
     icon: "lucide:factory",
-    desc: "Produksi skala besar dengan standar CPKB dan GMP.",
+    desc: "Sepakati spesifikasi dan jadwal produksi.",
     detail:
-      "Setelah sample final disetujui dan legalitas terbit, produksi massal dimulai. Fasilitas kami mengikuti standar CPKB (Cara Produksi yang Baik) dan GMP. Setiap batch diproduksi dengan presisi tinggi dan pengawasan mutu berlapis.",
-    imageKey: "produksi",
+      "Tinjau persetujuan sampel akhir, kesiapan dokumen, dan jumlah pesanan sebelum produksi dimulai.",
   },
   {
     step: 9,
     title: "Quality Control",
     icon: "lucide:search",
-    desc: "Pemeriksaan kualitas menyeluruh sebelum produk dikirim.",
+    desc: "Bahas pemeriksaan kualitas sebelum pengiriman.",
     detail:
-      "QC kami melakukan serangkaian pengujian: stabilitas mikrobiologi, uji pH, viskositas, kebocoran kemasan, hingga uji organoleptik. Hanya produk yang lolos 100% pemeriksaan yang diizinkan masuk ke tahap pengiriman. Kualitas adalah harga mati.",
-    imageKey: "qc",
+      "Konfirmasikan kriteria penerimaan produk jadi, pemeriksaan kemasan, dan dokumen hasil pemeriksaan yang tersedia.",
   },
   {
     step: 10,
     title: "Pengiriman Produk",
     icon: "lucide:truck",
-    desc: "Produk siap dikirim ke alamat Anda dengan aman dan tepat waktu.",
+    desc: "Tentukan tujuan dan metode pengiriman.",
     detail:
-      "Produk jadi dikemas dengan standar logistik profesional — menggunakan bubble wrap, kardus double-wall, dan label fragile jika diperlukan. Kami bekerja sama dengan ekspedisi terpercaya untuk pengiriman ke seluruh Indonesia. Anda tinggal terima dan siap jual.",
-    imageKey: "pengiriman",
+      "Sepakati cara pengemasan, pilihan ekspedisi, biaya, dan estimasi waktu tiba sesuai alamat tujuan.",
   },
 ];

@@ -1,9 +1,10 @@
 export function createWhatsappLink(phone: string, message: string): string {
+  if (!/^[1-9]\d{7,14}$/.test(phone)) throw new Error("Nomor WhatsApp tujuan tidak valid");
   const encodedMessage = encodeURIComponent(message);
   return `https://wa.me/${phone}?text=${encodedMessage}`;
 }
 
-export interface ConsultationMessageFields {
+interface ConsultationMessageFields {
   nama: string;
   wa: string;
   email: string;

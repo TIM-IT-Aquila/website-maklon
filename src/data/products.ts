@@ -1,3 +1,30 @@
+import bathCollection from "../assets/produk/Bath-Collection.jpg";
+import feminineCare from "../assets/produk/Feminine-Care.jpg";
+import fragranceCollection from "../assets/produk/Fragrance-Collection.jpg";
+import oralCareCollection from "../assets/produk/Oral-Care-Collection.jpg";
+import wellness from "../assets/produk/Wellness.jpg";
+import bodyCleanser from "../assets/produk/body cleanser.jpg";
+import bodyLotion from "../assets/produk/body lation.png";
+import bodyScrub from "../assets/produk/body scrub.jpg";
+import bodyCareBaby from "../assets/produk/body-care-baby.jpg";
+import bodyGel from "../assets/produk/body-gel.jpg";
+import bodyMask from "../assets/produk/body-mask.jpg";
+import cleansing from "../assets/produk/cleansing.jpg";
+import cleansingbaby from "../assets/produk/cleansingbaby.jpg";
+import deodorant from "../assets/produk/deodorant.jpg";
+import faceCareBaby from "../assets/produk/face-care-baby.jpg";
+import facialWash from "../assets/produk/facial wash.png";
+import hairCareBaby from "../assets/produk/hair-care-baby.jpg";
+import hairSolution from "../assets/produk/hair-solution.jpg";
+import hairTreatment from "../assets/produk/hair-treatment.jpg";
+import moisturizer from "../assets/produk/moisturizer.png";
+import personalCare from "../assets/produk/personal-care.jpg";
+import protectionBaby from "../assets/produk/protection-baby.jpg";
+import serum from "../assets/produk/serum.png";
+import shampoo from "../assets/produk/shampoo.jpg";
+import specialTreatment from "../assets/produk/special-treatment.jpg";
+import sunscreen from "../assets/produk/sunscreen.png";
+import toner from "../assets/produk/toner.png";
 type ProductSubgroup = {
   title: string;
   items: string[];
@@ -7,7 +34,7 @@ type ProductGroup = {
   title: string;
   items: string[];
   subgroups?: ProductSubgroup[];
-  image?: string;
+  image?: ImageMetadata;
 };
 
 export const productCategories: { id: string; title: string; groups: ProductGroup[] }[] = [
@@ -17,7 +44,7 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
     groups: [
       {
         title: "Facial Cleanser",
-        image: "/assets/produk/facial wash.png",
+        image: facialWash,
         items: [
           "Brightening Face Wash",
           "Acne Face Wash",
@@ -28,12 +55,12 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
       },
       {
         title: "Cleansing",
-        image: "/assets/produk/cleansing.jpg",
+        image: cleansing,
         items: ["Cleansing Oil", "Cleansing Balm", "Micellar Water", "Bi-Phase Makeup Remover"],
       },
       {
         title: "Toner",
-        image: "/assets/produk/toner.png",
+        image: toner,
         items: [
           "Brightening Toner",
           "Acne Toner",
@@ -44,7 +71,7 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
       },
       {
         title: "Serum",
-        image: "/assets/produk/serum.png",
+        image: serum,
         items: [
           "Acne Serum",
           "Anti-Aging Serum",
@@ -55,7 +82,7 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
       },
       {
         title: "Moisturizer",
-        image: "/assets/produk/moisturizer.png",
+        image: moisturizer,
         items: [
           "Brightening Moisturizer",
           "Acne Moisturizer",
@@ -65,12 +92,12 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
       },
       {
         title: "Day Care",
-        image: "/assets/produk/sunscreen.png",
+        image: sunscreen,
         items: ["Day Cream with Sunscreen (All Skin Types)"],
       },
       {
         title: "Special Treatment",
-        image: "/assets/produk/special-treatment.jpg",
+        image: specialTreatment,
         items: ["Nail Vitamin"],
       },
     ],
@@ -81,7 +108,7 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
     groups: [
       {
         title: "Body Cleanser",
-        image: "/assets/produk/body cleanser.jpg",
+        image: bodyCleanser,
         items: ["Body Wash"],
         subgroups: [
           {
@@ -92,7 +119,7 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
       },
       {
         title: "Body Moisturizer",
-        image: "/assets/produk/body lation.png",
+        image: bodyLotion,
         items: [],
         subgroups: [
           { title: "Body Serum", items: ["Brightening", "Acne", "Anti-Aging", "Daily Care"] },
@@ -100,12 +127,12 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
       },
       {
         title: "Body Gel",
-        image: "/assets/produk/body-gel.jpg",
+        image: bodyGel,
         items: ["Brightening", "Anti-Aging", "Daily Care"],
       },
       {
         title: "Body Treatment",
-        image: "/assets/produk/body scrub.jpg",
+        image: bodyScrub,
         items: [
           "Body Oil",
           "Body Scrub (Cream)",
@@ -117,7 +144,7 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
       },
       {
         title: "Deodorant",
-        image: "/assets/produk/deodorant.jpg",
+        image: deodorant,
         items: [
           "Deo Mist",
           "Deo Spray (Alcohol)",
@@ -128,17 +155,17 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
       },
       {
         title: "Body Mask",
-        image: "/assets/produk/body-mask.jpg",
+        image: bodyMask,
         items: ["Cream Mask", "Powder Mask"],
       },
       {
         title: "Bath Collection",
-        image: "/assets/produk/Bath-Collection.jpg",
+        image: bathCollection,
         items: ["Bath Salt", "Bath Bomb"],
       },
       {
         title: "Feminine Care",
-        image: "/assets/produk/Feminine-Care.jpg",
+        image: feminineCare,
         items: ["Feminine Hygiene Wash", "Feminine Spray"],
       },
     ],
@@ -149,12 +176,12 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
     groups: [
       {
         title: "Hair Cleansing",
-        image: "/assets/produk/shampoo.jpg",
+        image: shampoo,
         items: ["Daily Shampoo", "Specialty Shampoo"],
       },
       {
         title: "Hair Treatment",
-        image: "/assets/produk/hair-treatment.jpg",
+        image: hairTreatment,
         items: [
           "Hair Serum",
           "Hair Tonic (Alcohol)",
@@ -169,7 +196,7 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
       },
       {
         title: "Hair Solution",
-        image: "/assets/produk/hair-solution.jpg",
+        image: hairSolution,
         items: [
           "Anti-Frizz Care",
           "Hair Growth Care",
@@ -186,7 +213,7 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
     groups: [
       {
         title: "Produk",
-        image: "/assets/produk/Oral-Care-Collection.jpg",
+        image: oralCareCollection,
         items: ["Toothpaste (Odol)", "Mouthwash", "Mouth Spray"],
       },
     ],
@@ -197,12 +224,12 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
     groups: [
       {
         title: "Cleansing",
-        image: "/assets/produk/cleansingbaby.jpg",
+        image: cleansingbaby,
         items: ["Head to Toe Wash", "Baby Shampoo", "Baby Body Wash", "Baby Face Wash"],
       },
       {
         title: "Face Care",
-        image: "/assets/produk/face-care-baby.jpg",
+        image: faceCareBaby,
         items: [
           "Baby Face Cream",
           "Baby Face Lotion",
@@ -213,7 +240,7 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
       },
       {
         title: "Body Care",
-        image: "/assets/produk/body-care-baby.jpg",
+        image: bodyCareBaby,
         items: [
           "Baby Body Lotion",
           "Multipurpose Cream",
@@ -224,12 +251,12 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
       },
       {
         title: "Hair Care",
-        image: "/assets/produk/hair-care-baby.jpg",
+        image: hairCareBaby,
         items: ["Baby Hair Tonic (Alcohol)", "Baby Hair Tonic (Alcohol-Free)", "Baby Hair Gel"],
       },
       {
         title: "Wellness",
-        image: "/assets/produk/Wellness.jpg",
+        image: wellness,
         items: [
           "Baby Telon Oil",
           "Telon Balm",
@@ -242,12 +269,12 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
       },
       {
         title: "Protection",
-        image: "/assets/produk/protection-baby.jpg",
+        image: protectionBaby,
         items: ["Mosquito Repellent Spray", "Mosquito Repellent Cream"],
       },
       {
         title: "Personal Care",
-        image: "/assets/produk/personal-care.jpg",
+        image: personalCare,
         items: [
           "Baby Cologne",
           "Baby Deodorant Spray (Alcohol)",
@@ -262,7 +289,7 @@ export const productCategories: { id: string; title: string; groups: ProductGrou
     groups: [
       {
         title: "Produk",
-        image: "/assets/produk/Fragrance-Collection.jpg",
+        image: fragranceCollection,
         items: [
           "Cologne",
           "Body Mist",
@@ -296,48 +323,48 @@ export const featuredProducts = [
     name: "Facial Wash",
     category: "Skincare",
     desc: "Pembersih wajah dengan formula sesuai jenis kulit.",
-    image: "/assets/produk/facial wash.png",
+    image: facialWash,
   },
   {
     name: "Toner",
     category: "Skincare",
     desc: "Penyegar wajah untuk menyeimbangkan pH kulit.",
-    image: "/assets/produk/toner.png",
+    image: toner,
   },
   {
     name: "Serum",
     category: "Skincare",
     desc: "Konsentrat aktif untuk perawatan kulit intensif.",
-    image: "/assets/produk/serum.png",
+    image: serum,
   },
   {
     name: "Moisturizer",
     category: "Skincare",
     desc: "Pelembap wajah untuk hidrasi dan perlindungan.",
-    image: "/assets/produk/moisturizer.png",
+    image: moisturizer,
   },
   {
     name: "Sunscreen",
     category: "Skincare",
     desc: "Tabir surya untuk perlindungan harian.",
-    image: "/assets/produk/sunscreen.png",
+    image: sunscreen,
   },
   {
     name: "Body Lotion",
     category: "Body Care",
     desc: "Lotion pelembap untuk seluruh tubuh.",
-    image: "/assets/produk/body lation.png",
+    image: bodyLotion,
   },
   {
     name: "Body Scrub",
     category: "Body Care",
     desc: "Eksfoliator untuk kulit halus dan bersinar.",
-    image: "/assets/produk/body scrub.jpg",
+    image: bodyScrub,
   },
   {
     name: "Shampoo",
     category: "Hair Care",
     desc: "Sampo untuk berbagai jenis rambut.",
-    image: "/assets/produk/shampoo.jpg",
+    image: shampoo,
   },
 ];

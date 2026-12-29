@@ -1,77 +1,28 @@
-# Code Style dan Konvensi Arsitektur
+# Pedoman implementasi
 
-Dokumen ini adalah standar implementasi untuk file aktif di proyek Magna. Gunakan bersama [AGENTS.md](AGENTS.md); jangan menduplikasi aturan yang sama di dokumen atau kode lain.
+Lihat [AGENTS.md](AGENTS.md) untuk batasan proyek, [README.md](README.md) untuk peta direktori dan [kontrak komponen](COMPONENT_SYSTEM.md) untuk UI.
 
-## 1. Pembagian Layer
+## Kepemilikan konten
 
-| Lokasi            | Boleh berisi                                 | Tidak boleh berisi                           |
-| ----------------- | -------------------------------------------- | -------------------------------------------- |
-| `src/pages/`      | Route, metadata, markup unik, komposisi page | Data panjang yang dapat digunakan ulang      |
-| `src/layouts/`    | Shell global, SEO, elemen global             | Konten domain spesifik halaman               |
-| `src/components/` | UI reusable dan presentasi props             | Sumber data bisnis atau logic domain panjang |
-| `src/data/`       | Konten statis, type domain, path aset        | DOM, event listener, markup UI               |
-| `src/lib/`        | Helper murni dengan input eksplisit          | Akses DOM atau state halaman                 |
-| `src/scripts/`    | Interaksi browser reusable                   | Selector DOM global tersembunyi              |
-| `src/styles/`     | Theme, token, reset, utilitas lintas halaman | Gaya khusus satu route                       |
+- Simpan identitas dan kontak di `src/data/site.ts`, menu di `nav.ts` dan gambar bersama di `images.ts`. Data yang hanya dimiliki satu domain berada di modul domain beserta tipenya. Ikuti [alur verifikasi bisnis](docs/audit/DECISIONS.md) sebelum menerbitkan klaim.
+- Gunakan `createWhatsappLink` dengan nomor tujuan dari konfigurasi dan teks mentah. Helper memeriksa tujuan lalu melakukan encoding satu kali. Jangan menyimpan input pengunjung ke URL halaman, log, atau penyimpanan lokal.
+- Susun judul dan deskripsi spesifik di route. `MainLayout` menambahkan merek, canonical dan metadata sosial. Serialisasi data terstruktur dengan `jsonLd`. Hindari menambahkan URL produksi langsung di template.
+- Jaga TypeScript strict. Hapus ekspor tanpa konsumen, hindari data contoh yang tampil sebagai fakta, dan batasi dependensi pada kebutuhan nyata.
 
-Markup yang hanya dipakai satu halaman tetap berada pada page. Buat komponen baru hanya jika pola UI atau perilakunya sudah stabil dan dipakai ulang.
+## Tampilan
 
-## 2. Prinsip Pengambilan Keputusan
+- Gunakan komponen Astro yang ada. Biarkan markup unik di route. Ekstrak bagian berulang yang memiliki struktur dan fungsi stabil. Render koleksi dengan `.map()` dan variasi class dengan `class:list`.
+- Sediakan `<main id="konten" tabindex="-1">` dan satu H1. Susun subjudul sesuai hierarki. Pakai kontrol HTML native dengan nama, label, dan fokus yang jelas. Tautan eksternal menggunakan `target="_blank"` serta `rel="noopener noreferrer"`.
+- Impor foto lokal dari `src/assets`, gunakan `Image` dari `astro:assets` dengan ukuran responsif. Prioritaskan gambar utama yang langsung terlihat. Muat gambar di bawah lipatan dengan lazy loading. Tetapkan dimensi pada `img` biasa. Gunakan alt deskriptif atau `alt="" aria-hidden="true"` untuk dekorasi.
+- Gunakan Tailwind dan DaisyUI. Tema global memakai primary `#659287`, secondary `#835f11`, putih dan `ink` untuk kontras. Arsenal untuk judul, Karla untuk isi, Josefin Slab untuk aksen. Letakkan CSS khusus halaman di route tersebut.
 
-- **YAGNI:** Jangan membuat abstraksi, dependency, prop, atau data untuk kemungkinan fitur masa depan.
-- **SSOT:** Satu fakta hanya memiliki satu pemilik. Contoh: `siteConfig` untuk identitas/kontak, `navItems` untuk menu/route, dan `images.ts` untuk asset path bersama.
-- **SoC:** Bedakan konten (`data`), aturan murni (`lib`), interaksi browser (`scripts`), dan presentasi (`pages`, `components`, `layouts`).
-- **DRY:** Konsolidasikan pola yang sama setelah muncul berulang. Jangan menyatukan dua fitur yang memiliki variasi domain besar hanya karena markupnya sekilas mirip.
+## Interaksi
 
-Saat perubahan melewati beberapa layer, perbarui sumber kepemilikan terlebih dahulu lalu konsumsi dari layer lain.
+- Modul Astro berjalan sekali per dokumen statis. `src/scripts/bootstrap.ts` menginisialisasi navigasi dan reveal. Muat perilaku khusus melalui script yang diproses Astro di halaman atau komponen pemilik.
+- Cari root `data-*` saat inisialisasi. Berikan root secara eksplisit ke fungsi `init…` di `src/scripts/behaviors`. Batasi selector ke root. Batasi event global untuk kebutuhan seperti klik di luar navigasi atau perubahan breakpoint.
+- Utamakan `details`, `summary`, `dialog` dan validasi HTML. Gunakan `textContent` untuk teks dinamis. Hindari handler string, script executable inline, dan pemasangan listener kedua melalui event lifecycle lain.
+- Pertahankan akses ke isi utama dan tautan WhatsApp saat JavaScript mati. Gunakan `observeReveal` untuk animasi opsional dan hormati prefers-reduced-motion.
 
-## 3. Astro dan UI
+## Validasi
 
-- Gunakan `.astro` untuk halaman dan komponen.
-- Pisahkan import berdasarkan peran: layout/komponen, data, lalu helper atau client script. Gunakan satu baris kosong antar kelompok.
-- Gunakan `Container`, `SectionHeader`, `PageHero`, `WAButton`, `FAQItem`, `ModalShell`, dan `Icon` bila pola visualnya sesuai.
-- Render data koleksi dengan `.map()` dan gunakan `class:list` untuk class kondisional.
-- Utamakan Tailwind dan DaisyUI. Hindari inline style kecuali nilainya benar-benar dinamis atau tidak tersedia sebagai utility.
-- Tetapkan `alt` pada gambar dan `aria-label` pada kontrol tanpa teks.
-
-Kontrak, katalog, dan padanan konsep Figma tersedia di [COMPONENT_SYSTEM.md](COMPONENT_SYSTEM.md). Props mengontrol variasi yang terbatas, slot membawa markup, dan `class` hanya menjadi escape hatch. Jangan membuat variant tanpa consumer aktif atau generic component yang menampung beberapa domain berbeda.
-
-## 4. Data dan Helper
-
-- Beri nama export berdasarkan domain: `products`, `processSteps`, `siteConfig`, `homeHeroSlides`.
-- Simpan type yang hanya dipakai satu domain bersama data domain tersebut.
-- Jangan menyalin nomor WhatsApp, link, logo, route, atau copy statis ke beberapa file.
-- Gunakan `createWhatsappLink` untuk menghasilkan URL WhatsApp.
-- Hapus export, field, asset mapping, dan file yang tidak memiliki konsumen aktif.
-
-## 5. Client Script
-
-- Setiap halaman/komponen interaktif memiliki root `data-*`.
-- Selector harus dimulai dari root tersebut, bukan dari `document` global.
-- Helper di `src/scripts/` menerima root atau elemen sebagai parameter eksplisit.
-- Gunakan `observeReveal` dari `src/scripts/reveal.ts` untuk animasi reveal berbasis `IntersectionObserver` yang standar.
-- Gunakan `<script is:inline type="application/json">` untuk meneruskan data render server yang tidak dapat diimpor langsung ke client script.
-- Kelompokkan satu domain interaksi dalam satu blok script jika hal itu membuat lifecycle lebih jelas.
-
-## 6. Styling
-
-- Primary: `#659287`
-- Secondary: `#835f11`
-- White: `#ffffff`
-- Heading: Arsenal
-- Body: Karla
-- Accent: Josefin Slab
-
-`src/styles/global.css` memuat DaisyUI theme, font, spacing global, dan animasi yang dipakai lintas route. Style khusus halaman ditulis lokal pada file `.astro` halaman tersebut.
-
-## 7. Validasi
-
-Setelah perubahan struktur, route, interaksi, atau styling penting, jalankan:
-
-```sh
-bun run format:check
-bun run check
-bun run build
-```
-
-Prettier memeriksa CSS, TypeScript, dan konfigurasi proyek. `astro check` memeriksa sintaks serta type file Astro. Build harus berhasil sebelum pekerjaan dianggap selesai.
+Jalankan `bun run format:check`, `bun run check`, `bun run build`, kemudian `bun run test`. Perbarui tes jika ada kontrak baru. Untuk perubahan antarmuka atau deployment, jalankan [tes Docker dan Chromium](README.md#uji-image-docker). Periksa juga tampilan, fokus keyboard, dialog dan ukuran layar yang terdampak.

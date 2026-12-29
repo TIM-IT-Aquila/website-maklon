@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 @plugin "daisyui";
 
 @plugin "daisyui/theme" {
@@ -19,13 +19,14 @@
   --color-info: #6ba3c7;
   --color-success: #659287;
   --color-warning: #d4a853;
-  --color-error: #c76b6b;
+  --color-error: #a43838;
   --radius-selector: 1rem;
   --radius-field: 0.75rem;
   --radius-box: 1rem;
 }
 
 @theme {
+  --color-ink: #345e54;
   --color-primary: #659287;
   --color-secondary: #835f11;
   --color-brand-white: #ffffff;
@@ -69,52 +70,20 @@ h6 {
   font-family: var(--font-small), serif;
 }
 
-/* ===== CUSTOM ANIMATIONS ===== */
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.8s ease-out both;
-}
-
-.animate-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
-  background-size: 200% 100%;
-  animation: shimmer 2s ease-in-out infinite;
-}
-
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+:focus-visible {
+  outline: 3px solid #835f11;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
 }
-
-.animate-fade-in {
-  animation: fadeIn 0.6s ease-out both;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
 }

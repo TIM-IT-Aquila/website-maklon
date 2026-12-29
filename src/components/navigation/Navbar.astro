@@ -1,0 +1,94 @@
+---
+import { navItems } from "../../data/nav";
+import { siteConfig } from "../../data/site";
+import Container from "../ui/Container.astro";
+import Icon from "../ui/Icon.astro";
+import WAButton from "../ui/WAButton.astro";
+
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+const linkClass =
+  "block rounded-xl px-4 py-3 text-sm font-semibold hover:bg-base-200 aria-[current=page]:bg-primary/10 aria-[current=page]:text-secondary";
+---
+
+<header data-navbar class="sticky top-0 z-50 border-b border-base-300 bg-white/95 backdrop-blur-xl">
+  <Container class="flex min-h-16 items-center justify-between gap-2">
+    <a href="/">
+      <img
+        src={siteConfig.logo}
+        width="562"
+        height="158"
+        alt={siteConfig.name}
+        class="h-7 w-auto sm:h-8"
+      />
+    </a>
+    <noscript>
+      <a class="lg:hidden" href="#site-footer">
+        Menu
+      </a>
+    </noscript>
+    <button
+      hidden
+      type="button"
+      id="mobile-menu-btn"
+      aria-label="Buka menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="group btn btn-ghost lg:hidden"
+    >
+      <Icon name="menu" class="group-aria-expanded:hidden" />
+      <Icon name="x" class="hidden group-aria-expanded:block" />
+    </button>
+    <nav
+      id="mobile-menu"
+      aria-label="Utama"
+      class="absolute inset-x-0 top-full hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-white p-3 shadow-lg lg:static lg:flex lg:max-h-none lg:items-center lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none"
+    >
+      {navItems.map((item) =>
+        item.children ? (
+          <details class="group relative" name="navigation">
+            <summary
+              class:list={[
+                linkClass,
+                "flex cursor-pointer list-none items-center justify-between gap-2 [&::-webkit-details-marker]:hidden",
+                item.children.some((child) => current === child.href) && "text-secondary",
+              ]}
+            >
+              {item.label}
+              <Icon name="chevron-down" size={16} class="group-open:rotate-180" />
+            </summary>
+            <ul class="rounded-2xl border border-base-200 bg-white p-2 lg:absolute lg:left-0 lg:top-full lg:w-72 lg:shadow-xl">
+              {item.children.map((child) => (
+                <li>
+                  <a
+                    href={child.href}
+                    aria-current={current === child.href ? "page" : undefined}
+                    class:list={[linkClass, "flex items-center gap-3"]}
+                  >
+                    <Icon name={child.icon} size={20} />
+                    <span>
+                      {child.label}
+                      <span class="block text-xs font-normal text-base-content/75">
+                        {child.description}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : (
+          <a
+            class={linkClass}
+            href={item.href}
+            aria-current={current === item.href ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ),
+      )}
+    </nav>
+    <div class="hidden lg:block">
+      <WAButton size="sm" />
+    </div>
+  </Container>
+</header>

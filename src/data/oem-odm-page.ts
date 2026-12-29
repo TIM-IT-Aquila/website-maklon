@@ -1,3 +1,9 @@
+import { skincareProduction } from "./images";
+export const oemOdmHero = {
+  image: skincareProduction,
+  alt: "Produksi skincare OEM dan ODM",
+};
+
 export const odmServiceOptions = [
   {
     title: "White Label",
@@ -61,7 +67,7 @@ export const materialConcepts = [
 export const oemOdmFaqs = [
   {
     q: "Apa itu jasa maklon kosmetik?",
-    a: "Maklon kosmetik adalah layanan produksi kosmetik dengan merek (brand) milik Anda. Aquila Magna membantu mulai dari pengembangan produk, produksi, pengurusan legalitas, hingga produk siap dipasarkan.",
+    a: "Maklon kosmetik adalah layanan produksi kosmetik dengan merek (brand) milik Anda. Kami membantu mulai dari pengembangan produk, produksi, pengurusan legalitas, hingga produk siap dipasarkan.",
   },
   {
     q: "Apa perbedaan White Label, Semi Custom, dan Full Custom?",
@@ -72,7 +78,7 @@ export const oemOdmFaqs = [
     a: "Ya. Kami dapat membantu proses evaluasi, scale-up, dan produksi sesuai standar manufaktur yang berlaku.",
   },
   {
-    q: "Apakah Aquila Magna membantu pengurusan BPOM dan Halal?",
+    q: "Apakah tim Anda membantu pengurusan BPOM dan Halal?",
     a: "Ya. Layanan kami termasuk pendaftaran BPOM dan Halal sehingga produk Anda dapat dipasarkan secara legal sesuai ketentuan yang berlaku.",
   },
   {
@@ -84,3 +90,24 @@ export const oemOdmFaqs = [
     a: "Ya. Kemasan dapat disesuaikan dengan kebutuhan Anda.",
   },
 ] as const;
+
+export const manufacturingOptions = [
+  {
+    label: "OEM",
+    title: "Produk sesuai formula Anda.",
+    points: [
+      "Produksi berdasarkan formula atau konsep yang dimiliki pelanggan.",
+      "Cocok untuk brand yang sudah memiliki formula sendiri.",
+      "Fleksibilitas tinggi.",
+    ],
+  },
+  {
+    label: "ODM",
+    title: "Produk siap untuk brand Anda.",
+    points: [
+      "Menyediakan konsep produk yang siap jual sehingga bisa cepat dipasarkan.",
+      "Cocok bagi brand yang ingin memulai dengan lebih cepat menggunakan konsep produk yang tersedia.",
+      "Proses lebih efisien dengan opsi modifikasi sesuai kebutuhan.",
+    ],
+  },
+];

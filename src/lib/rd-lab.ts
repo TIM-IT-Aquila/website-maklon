@@ -1,7 +1,3 @@
-import type { rdTestingFlow } from "../data/research-development";
-
-export type RdTestingStep = (typeof rdTestingFlow)[number];
-
 export function createRdConsultMessage(topic?: string): string {
   const lines = ["Halo, saya ingin konsultasi pengembangan produk skincare."];
 

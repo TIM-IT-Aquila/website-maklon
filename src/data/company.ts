@@ -1,11 +1,4 @@
-import { companyImages, factoryImages } from "./images";
-
-export const companyMetrics = [
-  { value: "10+", label: "Tahun Pengalaman" },
-  { value: "200+", label: "Brand Partner" },
-  { value: "500+", label: "Formula Siap Pakai" },
-  { value: "50+", label: "Tenaga Ahli" },
-] as const;
+import { factoryImages } from "./images";
 
 export const facilityGalleryItems = [
   {
@@ -46,38 +39,14 @@ export const facilityGalleryItems = [
   },
 ] as const;
 
-export const factoryScopeRooms = [
-  { label: "Lab R&D", image: factoryImages.laboratium },
-  { label: "Ruang Pengemasan", image: factoryImages.areapengemasan },
-  { label: "Ruang Quality Control", image: factoryImages.ruangqc },
-  { label: "Gudang Bahan Baku & Kemasan", image: factoryImages.gudangbahanbaku },
-  { label: "Gudang Produk Jadi", image: factoryImages.productionLine },
-  { label: "Ruang Timbang", image: factoryImages.ruangsampling },
-  { label: "Ruang Antar Barang", image: factoryImages.productionLine },
-  { label: "Ruang Mixing & Filling Serbuk", image: factoryImages.formulasiLab },
-  {
-    label: "Ruang Mixing & Filling Cairan, Setengah Padat & Padat",
-    image: factoryImages.productionLine,
-  },
-  {
-    label: "Ruang Mixing & Filling Cairan Setengah Padat",
-    image: factoryImages.formulasiLab,
-  },
-  { label: "Ruang Kantor", image: companyImages.office },
-  { label: "Ruang Ekstrak", image: factoryImages.labResearch },
-  { label: "Ruang WIP", image: factoryImages.samplingRoom },
-  { label: "Ruang Ganti Laki-Laki", image: companyImages.team },
-  { label: "Ruang Ganti Perempuan", image: companyImages.team },
-] as const;
-
 export const visionMission = {
   vision:
-    "Menjadi produssen kosmetik premium dengan berlandaskan prinsip prinsip kelimuan dan semangat membantu",
+    "Menjadi produsen kosmetik premium dengan berlandaskan prinsip keilmuan dan semangat membantu",
   missions: [
     "Melakukan R&D yang berkelanjutan",
-    "Penggunaan bahan baku yang bertanggungjawab",
-    "Proses produksi sesuai CPKB",
-    "Pembagian kesejahteraan yang berkeadilan diantara stakholder",
+    "Penggunaan bahan baku yang bertanggung jawab",
+    "Mendukung penerapan CPKB dalam produksi",
+    "Pembagian kesejahteraan yang berkeadilan di antara pemangku kepentingan",
   ],
 };
 
@@ -104,13 +73,8 @@ export const coreValues = [
   },
 ];
 
-export const ourStory = {
-  badge: "Our Story",
-  title: "Hadir untuk Membantu Brand Owner",
-  paragraphs: [
-    "Kami hadir untuk membantu para pemilik brand yang ingin membuat produk skincare tanpa harus memiliki pabrik sendiri. Dengan layanan maklon profesional, setiap ide produk dapat diwujudkan dari konsep hingga siap jual.",
-    "Berawal dari keprihatinan melihat banyak brand lokal kesulitan menemukan partner produksi yang tepat, kami membangun sistem maklon yang transparan, terpercaya, dan berkualitas. Kini, kami telah membantu puluhan brand mewujudkan produk impian mereka.",
-    "Dari konsultasi awal hingga produk sampai di tangan customer, kami dampingi setiap langkahnya. Tim R&D, produksi, dan legalitas kami siap mendukung Anda.",
-  ],
-  image: companyImages.labTeam,
-};
+export const ourStory = [
+  "Kami hadir untuk membantu para pemilik brand yang ingin membuat produk skincare tanpa harus memiliki pabrik sendiri. Dengan layanan maklon profesional, setiap ide produk dapat diwujudkan dari konsep hingga siap jual.",
+  "Berawal dari keprihatinan melihat banyak brand lokal kesulitan menemukan partner produksi yang tepat, kami membangun sistem maklon yang transparan, terpercaya, dan berkualitas.",
+  "Dari konsultasi awal hingga produk sampai di tangan customer, kami dampingi setiap langkahnya. Tim R&D, produksi, dan legalitas kami siap mendukung Anda.",
+];

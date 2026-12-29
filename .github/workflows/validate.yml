@@ -1,0 +1,34 @@
+name: Validate static site
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+      - run: bun run format:check
+      - run: bun run check
+      - run: bun run build
+      - run: bun run test
+      - run: docker compose config --quiet
+      - run: docker build -t website-maklon:ci .
+      - name: Test Nginx
+        run: |
+          docker run --rm -d --name maklon-ci -p 127.0.0.1:8080:80 website-maklon:ci
+          trap 'docker stop maklon-ci' EXIT
+          docker exec maklon-ci nginx -t
+          node tests/nginx.mjs http://127.0.0.1:8080
+          CHROME_BIN="$(command -v google-chrome)" node tests/browser.mjs http://127.0.0.1:8080

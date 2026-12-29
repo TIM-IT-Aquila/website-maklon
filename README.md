@@ -1,114 +1,88 @@
 # Magna — Website Maklon Skincare
 
-Website company profile statis untuk Magna, mitra maklon skincare. Situs ini menyajikan layanan, katalog produk, alur maklon, fasilitas, legalitas, portofolio, dan konsultasi melalui WhatsApp.
+Situs profil perusahaan dengan katalog, informasi layanan dan konsultasi melalui WhatsApp. Astro menghasilkan HTML statis ke `dist/`. Nginx menyajikan hasil build. Formulir hanya menyiapkan draf di WhatsApp, tanpa penyimpanan server.
 
-## Teknologi
+**Identitas sementara.** Pakai [siteConfig](src/data/site.ts) untuk nama tampilan, URL publik, logo, metadata dan kontak. Sebelum rilis, verifikasi identitas, cakupan layanan, izin foto dan data kontak pada [daftar keputusan bisnis](docs/audit/DECISIONS.md).
 
-- [Astro](https://astro.build/) dengan output static site
-- Tailwind CSS v4 dan DaisyUI
-- TypeScript strict
-- Bun sebagai package manager dan runtime development
-- `astro-icon` untuk ikon Lucide dan Material Design Icons
-- Docker dan Nginx untuk deployment hasil build statis
+## Menjalankan proyek
 
-Tidak ada React, Next.js, backend, database, atau API server pada proyek ini.
-
-## Prasyarat
-
-- Bun `1.3.14` atau versi kompatibel
-- Node.js `22.12.0` atau lebih baru (sesuai `package.json`)
-
-## Menjalankan Proyek
+Gunakan Bun 1.5.0 dan Node.js sesuai `package.json` (minimal 22.12.0, CI dan Docker menggunakan 24.22.3).
 
 ```sh
 bun install --frozen-lockfile
 bun run dev
 ```
 
-Server development Astro akan menampilkan URL lokal di terminal. Untuk melihat hasil build statis:
-
-```sh
-bun run build
-bun run preview
-```
-
-Output build berada di `dist/` dan tidak dilacak Git.
-
 ## Validasi
-
-Jalankan ketiga perintah berikut setelah perubahan struktur, interaksi, atau konten:
 
 ```sh
 bun run format:check
 bun run check
 bun run build
+bun run test
 ```
 
-`format:check` memeriksa CSS, TypeScript, dan konfigurasi proyek. `check` menggunakan `astro check` untuk memvalidasi sintaks dan tipe seluruh file Astro.
+Prettier mencakup file Astro. Jalankan `bun run format` untuk merapikan kode. Tes Bun memeriksa hasil build terbaru, termasuk URL, metadata, aset, struktur HTML, ID dan pesan WhatsApp. `bun run preview` menyajikan hasil statis tanpa konfigurasi Nginx.
 
-## Route Aktif
+## Halaman publik
 
-| Route                      | Tujuan                                        |
-| -------------------------- | --------------------------------------------- |
-| `/`                        | Beranda dan ringkasan layanan                 |
-| `/company`                 | Profil, visi, misi, nilai, dan fasilitas      |
-| `/services`                | Layanan maklon dan one-stop service           |
-| `/products`                | Katalog produk maklon interaktif              |
-| `/outsourcing-flow`        | Alur maklon dari konsultasi hingga pengiriman |
-| `/oem-odm`                 | Konfigurator layanan OEM/ODM                  |
-| `/research-development`    | Informasi laboratorium dan R&D                |
-| `/paten-brand`             | Layanan merek, HAKI, dan legalitas brand      |
-| `/halal`                   | Informasi sertifikasi halal                   |
-| `/certification`           | Sertifikasi dan lisensi                       |
-| `/portofolio`              | Portofolio brand partner                      |
-| `/contact`                 | Kontak, lokasi, dan formulir konsultasi       |
-| `/faq`                     | Pertanyaan umum                               |
-| `/blog` dan `/blog/[slug]` | Daftar serta detail artikel                   |
+| URL                        | Isi                                                         |
+| -------------------------- | ----------------------------------------------------------- |
+| `/`                        | Beranda                                                     |
+| `/company`                 | Profil dan fasilitas                                        |
+| `/services`                | Kategori dan layanan maklon                                 |
+| `/products`                | Katalog dan filter `?category=`                             |
+| `/outsourcing-flow`        | Urutan proses maklon                                        |
+| `/oem-odm`                 | Pilihan OEM dan ODM                                         |
+| `/research-development`    | Riset dan pengujian                                         |
+| `/paten-brand`             | Pendampingan merek dan dokumen                              |
+| `/halal`                   | Persiapan sertifikasi halal                                 |
+| `/certification`           | Topik konsultasi legalitas                                  |
+| `/portofolio`              | Contoh konsep produk                                        |
+| `/contact`                 | Kontak, peta dan formulir                                   |
+| `/csr`                     | Tanggung jawab sosial dan lingkungan                        |
+| `/faq`                     | Pertanyaan umum                                             |
+| `/blog` dan `/blog/[slug]` | Daftar dan delapan artikel dari [blog.ts](src/data/blog.ts) |
+
+URL kanonis halaman menggunakan garis miring di akhir. Daftar semua URL awal tersedia di [inventaris](docs/audit/INVENTORY.md). Tes mengunci seluruh slug lama. Sitemap dan `/robots.txt` dibuat saat build.
 
 ## Arsitektur
 
-```text
-src/
-├─ pages/        # Route Astro dan markup yang unik untuk satu halaman
-├─ layouts/      # Shell global, SEO, navbar, CTA, dan footer
-├─ components/   # UI reusable, cards, dan sections
-├─ data/         # Satu sumber konten serta konfigurasi statis
-├─ lib/          # Helper murni tanpa akses DOM
-├─ scripts/      # Helper interaksi browser reusable dengan root eksplisit
-├─ styles/       # Theme DaisyUI, token, dan CSS global
-└─ icons/        # Ikon lokal yang dapat dibaca astro-icon
+| Direktori                     | Tanggung jawab                                                     |
+| ----------------------------- | ------------------------------------------------------------------ |
+| `src/pages` dan `src/layouts` | Route, konten unik, komposisi dan metadata global                  |
+| `src/components`              | Navigasi, footer, UI, kartu dan bagian halaman berulang            |
+| `src/data`                    | Konfigurasi situs, menu, gambar bersama dan data per domain        |
+| `src/assets` dan `public`     | Sumber gambar untuk Astro serta file yang harus memiliki URL tetap |
+| `src/lib`                     | URL absolut, JSON-LD dan pembuatan pesan WhatsApp                  |
+| `src/scripts`                 | Inisialisasi per dokumen dan perilaku per komponen                 |
+| `src/styles`                  | Tailwind v4, DaisyUI, tema dan aksesibilitas global                |
 
-public/
-└─ assets/       # Gambar, logo, dan placeholder yang disajikan apa adanya
-```
+Lihat [panduan kode](CODE_STYLE.md), [kontrak komponen](COMPONENT_SYSTEM.md) dan [instruksi agen](AGENTS.md).
 
-Detail konvensi layer, DRY, SSOT, SoC, dan YAGNI tersedia di [CODE_STYLE.md](CODE_STYLE.md). Katalog dan kontrak komponen ala Figma tersedia di [COMPONENT_SYSTEM.md](COMPONENT_SYSTEM.md). Instruksi kerja untuk coding agent tersedia di [AGENTS.md](AGENTS.md).
+## Uji image Docker
 
-## Sumber Konten Utama
-
-- Informasi brand, kontak, dan WhatsApp: `src/data/site.ts`
-- Navigasi dan route menu: `src/data/nav.ts`
-- Produk, layanan, proses, dan artikel: `src/data/*.ts`
-- Asset path terpusat: `src/data/images.ts`
-
-Ubah konten pada layer data, bukan dengan menyalin teks atau link ke banyak halaman.
-
-## Desain dan CTA
-
-- Primary: `#659287`
-- Secondary: `#835f11`
-- White: `#ffffff`
-- Font: Arsenal (heading), Karla (body), dan Josefin Slab (aksen)
-- CTA utama selalu diarahkan ke WhatsApp melalui `WAButton` dan helper `createWhatsappLink`.
-
-## Deployment Docker
-
-Build image dan jalankan service Nginx:
+Jalankan dari direktori proyek setelah validasi Bun. Perintah berikut memakai Chrome lokal dan port 8080. Bila Chrome belum tersedia, jalankan `bunx playwright-core install chromium --only-shell` dan hilangkan penetapan `CHROME_BIN` agar Playwright menggunakan instalasinya sendiri.
 
 ```sh
-docker compose up --build -d
+docker compose config --quiet
+docker build -t website-maklon:local .
+docker run --rm -d --name maklon-test -p 127.0.0.1:8080:80 website-maklon:local
+docker exec maklon-test nginx -t
+node tests/nginx.mjs http://127.0.0.1:8080
+CHROME_BIN="$(command -v google-chrome)" node tests/browser.mjs http://127.0.0.1:8080
+docker inspect --format '{{.State.Health.Status}}' maklon-test
+docker stop maklon-test
 ```
 
-`docker-compose.yml` hanya mengekspos port `80` ke jaringan Docker; tidak memublikasikan port host. Hubungkan service ini ke reverse proxy atau tambahkan konfigurasi `ports` sesuai kebutuhan environment deployment.
+Tes browser memakai loopback, merespons permintaan eksternal dengan data kosong dan menangkap draf WhatsApp. [GitHub Actions](.github/workflows/validate.yml) menjalankan validasi saat push dan pull request. Workflow tidak melakukan deployment.
 
-Nginx menyajikan `dist/` dengan gzip, cache aset statis, dan header keamanan dasar. Konfigurasinya berada di `nginx.conf`.
+## Deployment dan pemulihan
+
+1. Pastikan hostname pada reverse proxy cocok dengan `siteConfig.siteUrl`. Jika berubah, perbarui konfigurasi situs, build ulang lalu validasi canonical, Open Graph, robots, dan sitemap.
+2. Simpan referensi image dan commit rilis sebelumnya. Uji image kandidat di lingkungan terpisah menggunakan langkah di atas. Periksa tautan masuk ke foto lama yang kini diproses Astro.
+3. Untuk rilis yang telah disetujui, jalankan `docker compose up --build -d`. Compose memberi nama container secara otomatis. Hubungkan reverse proxy ke `web:80` di jaringan Docker yang sama. Compose tidak membuka port host. Terminasi TLS dan kebijakan HSTS dikelola di proxy HTTPS.
+4. Periksa status `healthy`, halaman, pengalihan URL dengan query, sitemap, respons 404, header keamanan dan tampilan aset melalui proxy. Uji peta, font, foto CSR dan tujuan CTA sebelum mengirim pesan apa pun.
+5. Jika pemeriksaan gagal, alihkan proxy kembali ke image rilis sebelumnya. Pulihkan pasangan HTML dan aset dari build yang sama. Ulangi pemeriksaan melalui proxy.
+
+Baca [audit awal](docs/audit/BASELINE.md), [keputusan migrasi](docs/audit/DECISIONS.md) dan [hasil validasi](docs/audit/RESULTS.md).
