@@ -1,8 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import Container from "./Container.astro";
 
 interface Props {
-  image: string;
+  image: ImageMetadata;
   alt: string;
   titleMain: string;
   titleAccent: string;
@@ -18,18 +19,31 @@ const { image, alt, titleMain, titleAccent, id, class: className } = Astro.props
   class:list={["relative flex h-[65vh] min-h-[520px] items-center overflow-hidden", className]}
 >
   <div class="absolute inset-0 z-0">
-    <img src={image} alt={alt} class="h-full w-full object-cover" loading="eager" />
+    <Image
+      widths={[480, 768, 1200]}
+      quality={65}
+      sizes="100vw"
+      src={image}
+      alt={alt}
+      class="h-full w-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+    />
     <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/65"></div>
   </div>
 
   <Container class="relative z-10 w-full">
     <div class="max-w-2xl">
       <h1 class="text-3xl font-black leading-[1.06] text-white md:text-4xl lg:text-5xl xl:text-6xl">
-        {titleMain}{titleAccent && <><br /><span
-          class="bg-gradient-to-r from-emerald-300 via-green-200 to-white bg-clip-text text-transparent"
-        >
-          {titleAccent}
-        </span></>}
+        {titleMain}
+        {titleAccent && (
+          <>
+            <br />
+            <span class="bg-gradient-to-r from-emerald-300 via-green-200 to-white bg-clip-text text-transparent">
+              {titleAccent}
+            </span>
+          </>
+        )}
       </h1>
 
       <slot name="description" />

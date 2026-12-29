@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import Container from "../components/ui/Container.astro";
 import Icon from "../components/ui/Icon.astro";
 import ModalShell from "../components/ui/ModalShell.astro";
@@ -8,123 +9,131 @@ import MainLayout from "../layouts/MainLayout.astro";
 ---
 
 <MainLayout
-  title="Produk Maklon | Magna"
-  description="Pilihan produk skincare, body care, hair care, dan kategori lainnya yang dapat dikembangkan bersama Magna."
+  socialImage="haircare"
+  title="Produk Maklon"
+  description="Pilihan produk skincare, body care, hair care, dan kategori lainnya yang dapat dikembangkan bersama kami."
 >
-  <main class="overflow-hidden">
+  <main id="konten" tabindex="-1" class="overflow-hidden">
     <section class="bg-base-100 py-20 lg:py-24" data-product-catalog>
       <Container>
-        <SectionHeader label="Kategori Produk">
-          <span slot="title">Produk yang Bisa <span class="text-primary">Kami Buat</span></span>
+        <SectionHeader as="h1" label="Kategori Produk">
+          <span slot="title">
+            Produk yang Bisa <span class="text-ink">Kami Buat</span>
+          </span>
         </SectionHeader>
-        <p class="mx-auto mt-5 max-w-3xl text-center text-sm leading-relaxed text-base-content/60 md:text-base">
+        <p class="mx-auto mt-5 max-w-3xl text-center text-sm leading-relaxed text-base-content/75 md:text-base">
           Pilih kategori untuk melihat pilihan produk yang sesuai dengan konsep brand Anda.
         </p>
 
         <nav class="mx-auto mt-10 max-w-6xl overflow-x-auto pb-3" aria-label="Kategori produk">
           <div class="flex w-max snap-x snap-mandatory gap-2 px-1">
-            {
-              productCategories.map((category, categoryIndex) => (
-                <button
-                  type="button"
-                  class:list={[
-                    "inline-flex shrink-0 snap-start items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold transition",
-                    categoryIndex === 0
-                      ? "border-primary bg-primary text-white"
-                      : "border-base-200 bg-white text-base-content hover:border-primary/30 hover:bg-primary hover:text-white",
-                  ]}
-                  data-product-category-button={category.id}
-                  aria-pressed={categoryIndex === 0 ? "true" : "false"}
-                >
-                  {category.title}
-                </button>
-              ))
-            }
+            {productCategories.map((category) => (
+              <button
+                type="button"
+                class="inline-flex shrink-0 snap-start items-center gap-2 rounded-full border border-base-200 bg-white px-4 py-2.5 text-sm font-bold transition hover:bg-ink hover:text-white aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+                aria-controls={`category-${category.id}`}
+                data-product-category-button={category.id}
+                aria-pressed="false"
+              >
+                {category.title}
+              </button>
+            ))}
           </div>
         </nav>
 
         <div class="mx-auto mt-6 max-w-6xl">
-          {
-            productCategories.map((category, categoryIndex) => (
-              <section
-                class:list={[categoryIndex !== 0 && "hidden"]}
-                data-product-category-panel={category.id}
-                aria-label={category.title}
-              >
-                
-                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {
-                    category.groups.map((group) => (
-                      <button
-                        type="button"
-                        class="group relative overflow-hidden rounded-3xl border border-base-200 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                        data-product-group
-                        aria-label={`Lihat pilihan ${group.title}`}
-                      >
-                        {
-                          group.image ? (
-                            <img
-                              src={group.image}
-                              alt={group.title}
-                              class="h-80 w-full object-cover md:h-96"
-                              loading="lazy"
-                            />
-                          ) : (
-                            <div
-                              class="flex h-80 items-center justify-center bg-base-200/55 text-base-content/20 md:h-96"
-                              aria-hidden="true"
-                            >
-                              <Icon name="lucide:image-off" size={32} />
-                            </div>
-                          )
-                        }
-                        <span class="absolute left-4 top-4 rounded-xl bg-white/95 px-3 py-2 text-sm font-black text-base-content shadow-sm backdrop-blur-sm">
-                          {group.title}
+          {productCategories.map((category) => (
+            <section
+              id={`category-${category.id}`}
+              data-product-category-panel={category.id}
+              aria-label={category.title}
+            >
+              <h2 class="text-2xl font-bold">{category.title}</h2>
+              <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {category.groups.map((group) => (
+                  <div class="group relative rounded-3xl">
+                    <button
+                      type="button"
+                      aria-haspopup="dialog"
+                      class="relative block w-full overflow-hidden rounded-3xl border border-base-200 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      data-product-group
+                      aria-label={`Lihat pilihan ${group.title}`}
+                    >
+                      {group.image ? (
+                        <Image
+                          widths={[320, 480, 640]}
+                          quality={65}
+                          sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+                          src={group.image}
+                          alt={group.title}
+                          class="h-80 w-full object-cover md:h-96"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span
+                          class="flex h-80 items-center justify-center bg-gradient-to-br from-base-200 to-primary/25 text-ink md:h-96"
+                          aria-hidden="true"
+                        >
+                          <Icon name={group.icon} size={126} />
                         </span>
-                        <div class="absolute inset-0 flex items-end bg-gradient-to-t from-black/95 via-black/80 to-black/35 p-5 text-left text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                          <div data-product-preview class="max-h-full w-full overflow-y-auto pr-1">
-                            <p class="text-xs font-bold tracking-[0.18em] text-emerald-200 uppercase">Pilihan Produk</p>
-                            <h3 class="mt-1 text-xl font-black">{group.title}</h3>
-                            {group.items.length > 0 && (
-                              <ul class="mt-4 space-y-2 text-sm leading-relaxed">
-                                {group.items.map((item) => (
-                                  <li class="flex gap-2">
-                                    <Icon name="lucide:check" size={15} class="mt-0.5 shrink-0 text-emerald-200" />
-                                    {item}
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                            {
-                              group.subgroups?.map((subgroup) => (
-                                <div class="mt-4 border-t pt-4">
-                                  <h4 class="text-xs font-bold tracking-wide text-emerald-200 uppercase">{subgroup.title}</h4>
-                                  <ul class="mt-2 space-y-2 text-sm leading-relaxed">
-                                    {subgroup.items.map((item) => (
-                                      <li class="flex gap-2">
-                                        <Icon name="lucide:check" size={15} class="mt-0.5 shrink-0 text-emerald-200" />
-                                        {item}
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              ))
-                            }
+                      )}
+                      <span class="absolute left-4 top-4 rounded-xl bg-white/95 px-3 py-2 text-sm font-black text-base-content shadow-sm backdrop-blur-sm">
+                        {group.title}
+                      </span>
+                    </button>
+                    <div
+                      data-product-overlay
+                      class="pointer-events-none absolute inset-0 flex items-end rounded-3xl bg-gradient-to-t from-black/95 via-black/80 to-black/35 p-5 text-left text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+                    >
+                      <div data-product-preview class="max-h-full w-full overflow-hidden pr-1">
+                        <p class="text-xs font-bold tracking-[0.18em] text-inherit uppercase">
+                          Pilihan Produk
+                        </p>
+                        <h3 class="mt-1 text-xl font-black">{group.title}</h3>
+                        {group.items.length > 0 && (
+                          <ul class="mt-4 space-y-2 text-sm leading-relaxed">
+                            {group.items.map((item) => (
+                              <li class="flex gap-2">
+                                <span aria-hidden="true">✓</span>
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {group.subgroups?.map((subgroup) => (
+                          <div class="mt-4 border-t pt-4">
+                            <h4 class="text-xs font-bold tracking-wide text-inherit uppercase">
+                              {subgroup.title}
+                            </h4>
+                            <ul class="mt-2 space-y-2 text-sm leading-relaxed">
+                              {subgroup.items.map((item) => (
+                                <li class="flex gap-2">
+                                  <span aria-hidden="true">✓</span>
+                                  {item}
+                                </li>
+                              ))}
+                            </ul>
                           </div>
-                        </div>
-                      </button>
-                    ))
-                  }
-                </div>
-              </section>
-            ))
-          }
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
       </Container>
 
-      <ModalShell boxClass="border border-base-200" data-product-modal>
+      <ModalShell
+        aria-labelledby="product-title"
+        boxClass="border border-base-200"
+        data-product-modal
+      >
         <div class="flex items-center justify-between border-b border-base-200 px-6 py-4">
-          <p class="text-sm font-bold text-base-content">Detail pilihan produk</p>
+          <h2 id="product-title" class="text-sm font-bold text-base-content">
+            Detail pilihan produk
+          </h2>
           <form method="dialog">
             <button type="submit" class="btn btn-sm btn-circle btn-ghost" aria-label="Tutup">
               <Icon name="lucide:x" size={16} />
@@ -138,54 +147,25 @@ import MainLayout from "../layouts/MainLayout.astro";
 </MainLayout>
 
 <script>
-  function initProductCatalog() {
-    const root = document.querySelector<HTMLElement>("[data-product-catalog]");
-    if (!root || root.dataset.initialized) return;
-    root.dataset.initialized = "true";
+  import { initProductCatalog } from "../scripts/behaviors/products";
+  document.querySelectorAll<HTMLElement>("[data-product-catalog]").forEach(initProductCatalog);
+</script>
 
-    const buttons = root.querySelectorAll<HTMLButtonElement>("[data-product-category-button]");
-    const panels = root.querySelectorAll<HTMLElement>("[data-product-category-panel]");
-    const modal = root.querySelector<HTMLDialogElement>("[data-product-modal]");
-    const modalContent = root.querySelector<HTMLElement>("[data-product-modal-content]");
-
-    function showCategory(id: string) {
-      buttons.forEach((button) => {
-        const active = button.dataset.productCategoryButton === id;
-        button.classList.toggle("border-primary", active);
-        button.classList.toggle("bg-primary", active);
-        button.classList.toggle("text-white", active);
-        button.classList.toggle("border-base-200", !active);
-        button.classList.toggle("bg-white", !active);
-        button.classList.toggle("text-base-content", !active);
-        button.setAttribute("aria-pressed", String(active));
-      });
-      panels.forEach((panel) => panel.classList.toggle("hidden", panel.dataset.productCategoryPanel !== id));
+<style>
+  [data-product-catalog]:not([data-ready]) {
+    nav,
+    [data-product-group] {
+      display: none;
     }
-
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => showCategory(button.dataset.productCategoryButton ?? ""));
-    });
-
-    root.querySelectorAll<HTMLButtonElement>("[data-product-group]").forEach((card) => {
-      card.addEventListener("click", () => {
-        const preview = card.querySelector<HTMLElement>("[data-product-preview]");
-        if (!preview || !modal || !modalContent) return;
-        modalContent.replaceChildren(preview.cloneNode(true));
-        modal.showModal();
-      });
-    });
-
-    // Buka kategori dari URL ?category=
-    const params = new URLSearchParams(window.location.search);
-    const catParam = params.get("category");
-    if (catParam) {
-      const matched = Array.from(buttons).find(
-        (b) => b.textContent?.trim().toLowerCase() === catParam.toLowerCase()
-      );
-      if (matched) showCategory(matched.dataset.productCategoryButton ?? "");
+    [data-product-category-panel] {
+      display: block;
+      margin-top: 2rem;
+    }
+    [data-product-overlay] {
+      position: static;
+      background: none;
+      color: inherit;
+      opacity: 1;
     }
   }
-
-  initProductCatalog();
-  document.addEventListener("astro:page-load", initProductCatalog);
-</script>
+</style>

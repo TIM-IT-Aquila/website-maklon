@@ -1,5 +1,6 @@
 ---
-interface Props {
+export interface Props {
+  as?: "h1" | "h2";
   label?: string;
   title?: string;
   align?: "center" | "left";
@@ -8,12 +9,14 @@ interface Props {
 }
 
 const {
+  as = "h2",
   label,
   title,
   align = "center",
   tone = "default",
   class: className,
 } = Astro.props;
+const Heading = as;
 ---
 
 <div
@@ -23,34 +26,32 @@ const {
     className,
   ]}
 >
-  {
-    label && (
-      <div
+  {label && (
+    <div
+      class:list={[
+        "mb-6 flex items-center gap-3",
+        align === "center" ? "justify-center" : "justify-start",
+      ]}
+    >
+      <span class:list={["block h-px w-8", tone === "light" ? "bg-white/30" : "bg-primary/30"]} />
+      <span
         class:list={[
-          "mb-6 flex items-center gap-3",
-          align === "center" ? "justify-center" : "justify-start",
+          "text-[11px] font-semibold tracking-[0.2em] uppercase",
+          tone === "light" ? "text-white" : "text-ink",
         ]}
       >
-        <span class:list={["block h-px w-8", tone === "light" ? "bg-white/30" : "bg-primary/30"]} />
-        <span
-          class:list={[
-            "text-[11px] font-semibold tracking-[0.2em] uppercase",
-            tone === "light" ? "text-white/60" : "text-primary/60",
-          ]}
-        >
-          {label}
-        </span>
-        <span class:list={["block h-px w-8", tone === "light" ? "bg-white/30" : "bg-primary/30"]} />
-      </div>
-    )
-  }
+        {label}
+      </span>
+      <span class:list={["block h-px w-8", tone === "light" ? "bg-white/30" : "bg-primary/30"]} />
+    </div>
+  )}
 
-  <h2
+  <Heading
     class:list={[
       "text-3xl font-black leading-tight md:text-4xl lg:text-5xl",
       tone === "light" && "text-white",
     ]}
   >
     <slot name="title">{title}</slot>
-  </h2>
+  </Heading>
 </div>

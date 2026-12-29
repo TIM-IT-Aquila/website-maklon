@@ -1,92 +1,110 @@
 ---
+import { getImage } from "astro:assets";
 import "../styles/global.css";
+import { socialImages } from "../data/images";
+import { production, isPublicPage } from "../data/publication";
 import { siteConfig } from "../data/site";
-import Navbar from "../components/Navbar.astro";
-import Footer from "../components/Footer.astro";
-import FloatingWA from "../components/FloatingWA.astro";
+import { absoluteUrl, organization, jsonLd } from "../lib/seo";
+import Navbar from "../components/navigation/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+import FloatingWA from "../components/layout/FloatingWA.astro";
 import CTASection from "../components/sections/CTASection.astro";
 
 interface Props {
-  title?: string;
+  title: string;
+  socialImage?: keyof typeof socialImages;
   description?: string;
-  image?: string;
-  canonical?: string;
-  type?: "website" | "article";
+  article?: { date: string; author: string; image: ImageMetadata; imageAlt: string };
   showGlobalCta?: boolean;
 }
 
 const {
-  title = siteConfig.name,
+  title: pageTitle,
+  socialImage = siteConfig.defaultOgImage,
   description = siteConfig.description,
-  image = siteConfig.defaultOgImage,
-  canonical,
-  type = "website",
+  article,
   showGlobalCta = true,
 } = Astro.props;
-
-const resolveUrl = (pathOrUrl: string) => new URL(pathOrUrl, siteConfig.url).toString();
-const canonicalUrl = resolveUrl(canonical ?? Astro.url.pathname);
-const ogImageUrl = resolveUrl(image);
-const logoUrl = resolveUrl(siteConfig.logo);
-const organizationJsonLd = {
+const title = `${pageTitle} | ${siteConfig.name}`;
+const canonicalUrl = absoluteUrl(Astro.url.pathname);
+const published = isPublicPage(Astro.url.pathname);
+const social =
+  article && article.image.width >= 1200 && article.image.height >= 630
+    ? { image: article.image, alt: article.imageAlt }
+    : socialImages[socialImage];
+const preview =
+  published &&
+  (await getImage({
+    src: social.image,
+    format: "jpg",
+    width: 1200,
+    height: 630,
+    fit: "cover",
+  }));
+const ogImageUrl = preview ? absoluteUrl(preview.src) : undefined;
+const articleSchema = article && {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  logo: logoUrl,
-  description: siteConfig.description,
-  telephone: `+${siteConfig.waNumber}`,
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: `+${siteConfig.waNumber}`,
-    contactType: "customer service",
-    areaServed: "ID",
-    availableLanguage: ["id"],
-  },
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: siteConfig.address,
-    addressCountry: "ID",
-  },
+  "@type": "BlogPosting",
+  headline: pageTitle,
+  description,
+  image: ogImageUrl,
+  datePublished: article.date,
+  author: { "@type": "Organization", name: article.author },
+  mainEntityOfPage: canonicalUrl,
 };
 ---
 
 <!doctype html>
-<html lang="id" data-theme="maklon-theme">
+<html lang={siteConfig.locale.split("_")[0]} data-theme="maklon-theme">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href={siteConfig.favicon} />
+
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content={type} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content={siteConfig.name} />
-    <meta property="og:locale" content={siteConfig.locale} />
-    <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="562" />
-    <meta property="og:image:height" content="158" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageUrl} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Arsenal:wght@400;700&family=Josefin+Slab:wght@300;400;600;700&family=Karla:wght@300;400;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    {(!production || !published) && <meta name="robots" content="noindex, follow" />}
+    {published && (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content={article ? "article" : "website"} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:site_name" content={siteConfig.name} />
+        <meta property="og:locale" content={siteConfig.locale} />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:image:alt" content={social.alt} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image:alt" content={social.alt} />
+        <meta name="twitter:image" content={ogImageUrl} />
+        <script is:inline type="application/ld+json" set:html={jsonLd(organization)} />
+        {articleSchema && (
+          <script is:inline type="application/ld+json" set:html={jsonLd(articleSchema)} />
+        )}
+        {production && <link rel="sitemap" href="/sitemap-index.xml" />}
+      </>
+    )}
   </head>
   <body>
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:p-3"
+      href="#konten"
+    >
+      Lewati ke konten
+    </a>
     <Navbar />
-    <FloatingWA />
     <slot />
     {showGlobalCta && <CTASection />}
     <Footer />
+    <FloatingWA />
+    <script>
+      import "../scripts/bootstrap";
+    </script>
   </body>
 </html>

@@ -7,27 +7,23 @@ import { faqs } from "../data/faqs";
 ---
 
 <MainLayout
-  title="FAQ | Magna"
+  socialImage="babycare"
+  title="FAQ"
   description="Pertanyaan yang sering diajukan seputar layanan maklon skincare."
 >
-  <main class="overflow-hidden bg-base-100">
+  <main id="konten" tabindex="-1" class="overflow-hidden bg-base-100">
     <section class="pt-20 pb-14 md:pt-24 md:pb-16">
       <Container maxWidth="3xl">
-        <SectionHeader label="FAQ">
-          <span slot="title">Pertanyaan <span class="text-primary">Umum</span></span>
+        <SectionHeader as="h1" label="FAQ">
+          <span slot="title">
+            Pertanyaan <span class="text-ink">Umum</span>
+          </span>
         </SectionHeader>
 
         <div class="mt-10 space-y-3">
-          {
-            faqs.map((faq, index) => (
-              <FAQItem
-                question={faq.q}
-                answer={faq.a}
-                index={index + 1}
-                open={index === 0}
-              />
-            ))
-          }
+          {faqs.map((faq, index) => (
+            <FAQItem question={faq.q} answer={faq.a} index={index + 1} open={index === 0} />
+          ))}
         </div>
       </Container>
     </section>

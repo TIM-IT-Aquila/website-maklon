@@ -1,8 +1,8 @@
-# Panduan Agent — Website Magna
+# Panduan Agent — Website Aquila Magna
 
 ## Konteks Proyek
 
-Proyek ini adalah website company profile statis untuk jasa maklon skincare Magna. Tujuannya adalah membantu calon partner memahami layanan, produk, proses, fasilitas, legalitas, dan cara konsultasi via WhatsApp.
+Proyek ini adalah website company profile statis untuk jasa maklon skincare Aquila Magna. Tujuannya adalah membantu calon partner memahami layanan, produk, proses, fasilitas, legalitas, dan cara konsultasi via WhatsApp.
 
 ### Stack
 
@@ -27,6 +27,7 @@ bun run dev
 bun run format:check
 bun run check
 bun run build
+bun run test
 ```
 
 Selalu jalankan `format:check`, `check`, dan `build` setelah perubahan yang memengaruhi struktur, interaksi, route, atau styling penting.
@@ -58,7 +59,7 @@ Selalu jalankan `format:check`, `check`, dan `build` setelah perubahan yang meme
 
 - Gunakan file `.astro`.
 - Markup yang hanya dipakai satu route boleh tetap berada di page agar tidak menghasilkan komponen satu-kali-pakai.
-- Gunakan komponen yang sudah ada sebelum membuat pola UI baru: `SectionHeader`, `PageHero`, `WAButton`, `Icon`, `CTASection`, dan `TestimonialSection`.
+- Gunakan komponen yang sudah ada sebelum membuat pola UI baru: `SectionHeader`, `PageHero`, `WAButton`, `Icon`, `CTASection`, dan `ProcessTimeline`.
 - Render koleksi dari data memakai `.map()`.
 - Gunakan `class:list` untuk class kondisional.
 - Semua tampilan harus responsif pada mobile dan desktop.
@@ -90,6 +91,8 @@ Selalu jalankan `format:check`, `check`, dan `build` setelah perubahan yang meme
 ## Route Aktif
 
 `/`, `/company`, `/services`, `/products`, `/outsourcing-flow`, `/oem-odm`, `/research-development`, `/paten-brand`, `/halal`, `/certification`, `/portofolio`, `/contact`, `/csr`, `/faq`, `/blog`, dan `/blog/[slug]`.
+
+Gunakan trailing slash untuk halaman. `src/data/publication.ts` menentukan URL yang dapat diindeks. Jangan memublikasikan artikel, CSR atau portofolio yang belum disetujui. Baca [keputusan konten](docs/audit/DECISIONS.md) dan [validasi dua mode build](README.md#validasi).
 
 ## Dokumentasi
 

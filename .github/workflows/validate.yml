@@ -1,0 +1,60 @@
+name: Validate static site
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # setup-node@v5
+        with:
+          node-version: 24.22.3
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+      - run: bun audit --audit-level=high
+      - run: bun run format:check
+      - run: bun run check
+      - name: Check nonproduction output
+        run: bun run build && bun run test
+      - name: Check production output
+        env:
+          SITE_ENV: production
+        run: bun run build && bun run test
+      - name: Reject missing or invalid Docker build mode
+        run: |
+          reject_build() {
+            if docker build --progress=plain "$@" . >"$RUNNER_TEMP/build.log" 2>&1; then exit 1; fi
+            grep -E '^[#0-9. ]+Set SITE_ENV to staging or production' "$RUNNER_TEMP/build.log"
+          }
+          reject_build
+          reject_build --build-arg SITE_ENV=prod
+      - name: Test both images and Docker health checks
+        run: |
+          trap 'docker rm -f maklon-ci || true' EXIT
+          for mode in staging production; do
+            SITE_ENV="$mode" docker compose config --quiet
+            docker build --build-arg SITE_ENV="$mode" -t website-maklon:ci .
+            docker run --rm -d --name maklon-ci -p 127.0.0.1:8080:80 website-maklon:ci
+            for attempt in {1..45}; do
+              status=$(docker inspect --format '{{.State.Health.Status}}' maklon-ci)
+              if [ "$status" = healthy ]; then break; fi
+              sleep 1
+            done
+            test "$status" = healthy
+            docker exec maklon-ci nginx -t
+            node tests/nginx.mjs http://127.0.0.1:8080 "$mode"
+            if [ "$mode" = production ]; then
+              CHROME_BIN="$(command -v google-chrome)" node tests/browser.mjs http://127.0.0.1:8080
+            fi
+            docker stop maklon-ci
+          done

@@ -1,7 +1,9 @@
 services:
   web:
-    build: .
-    container_name: tollmanufacturing-web
+    build:
+      context: .
+      args:
+        SITE_ENV: ${SITE_ENV:?Set SITE_ENV to staging or production}
     restart: unless-stopped
     expose:
       - 80

@@ -1,34 +1,35 @@
+import { minimumOrder } from "./site";
 export const faqs = [
   {
     q: "Apa itu maklon?",
-    a: "Maklon (Manufacturing On Order) adalah jasa produksi produk atas pesanan brand owner. Kami membantu Anda membuat produk dari nol hingga siap jual dengan brand Anda sendiri.",
+    a: "Maklon adalah jasa pembuatan produk atas pesanan pemilik merek. Anda menentukan konsep dan target pasar, lalu mendiskusikan formula, kemasan, dan jumlah produksi.",
   },
   {
-    q: "Berapa minimal MOQ (Minimum Order Quantity)?",
-    a: "MOQ kami fleksibel, mulai dari 500 pcs untuk produk tertentu. Kami akan sesuaikan dengan kebutuhan dan budget Anda.",
+    q: "Berapa jumlah minimum pemesanan (MOQ)?",
+    a: `Jumlah minimum pemesanan adalah ${minimumOrder}.`,
   },
   {
     q: "Apakah bisa bantu pengurusan BPOM?",
-    a: "Tentu! Kami membantu proses pendaftaran BPOM untuk produk Anda. Tim legal kami akan mengurus dokumen dan persyaratan yang diperlukan.",
+    a: "Konsultasikan persiapan dokumen untuk pengajuan notifikasi kosmetik ke BPOM.",
   },
   {
     q: "Apakah bisa bantu sertifikasi Halal?",
-    a: "Ya, kami bekerja sama dengan lembaga sertifikasi halal terpercaya untuk mengurus kehalalan produk Anda.",
+    a: "Sampaikan bahan yang ingin digunakan dan dokumen yang sudah Anda miliki. Tanyakan apa yang perlu disiapkan dan siapa yang akan mengajukan permohonan.",
   },
   {
-    q: "Apakah bisa request formula custom?",
-    a: "Bisa! Tim R&D kami siap mengembangkan formula sesuai kebutuhan dan permintaan Anda. Konsultasikan konsep produk Anda.",
+    q: "Bisakah saya memesan formula khusus?",
+    a: "Bisa. Ceritakan tekstur, aroma, dan bahan yang Anda inginkan untuk membahas pilihan formula khusus.",
   },
   {
     q: "Berapa lama proses produksi?",
-    a: "Estimasi waktu produksi 2-4 minggu tergantung jenis produk dan jumlah pesanan. Proses lebih cepat untuk produk yang sudah memiliki formula standar.",
+    a: "Jadwal produksi bergantung pada jenis produk, jumlah pesanan, dan kesiapan formula. Minta estimasi saat konsultasi.",
   },
   {
-    q: "Apakah bisa buat sample dulu?",
-    a: "Tentu, kami sarankan membuat sample terlebih dahulu untuk memastikan produk sesuai dengan yang Anda inginkan sebelum produksi massal.",
+    q: "Bagaimana cara meminta sampel?",
+    a: "Tanyakan pilihan sampel, biaya, dan ketentuan revisi sebelum menentukan jumlah produksi.",
   },
   {
     q: "Apakah bisa bantu desain kemasan?",
-    a: "Ya! Kami memiliki tim desain yang akan membantu merancang kemasan produk Anda dari konsep hingga jadi, termasuk label dan packaging.",
+    a: "Bawa referensi botol, warna, atau label yang Anda sukai. Saat konsultasi, bahas pilihan kemasan dan sepakati siapa yang menyiapkan desain akhir.",
   },
 ];

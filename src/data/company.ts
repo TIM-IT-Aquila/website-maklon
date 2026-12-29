@@ -1,83 +1,53 @@
-import { companyImages, factoryImages } from "./images";
-
-export const companyMetrics = [
-  { value: "10+", label: "Tahun Pengalaman" },
-  { value: "200+", label: "Brand Partner" },
-  { value: "500+", label: "Formula Siap Pakai" },
-  { value: "50+", label: "Tenaga Ahli" },
-] as const;
+import { siteConfig } from "./site";
+import { factoryImages } from "./images";
 
 export const facilityGalleryItems = [
   {
     label: "Laboratorium R&D",
-    image: factoryImages.laboratium,
+    image: factoryImages.laboratory,
     icon: "lucide:flask-conical",
     layout: "featured",
   },
   {
     label: "Ruang QC",
-    image: factoryImages.ruangqc,
+    image: factoryImages.qualityControl,
     icon: "lucide:microscope",
     layout: "square",
   },
   {
     label: "Lini Produksi",
-    image: factoryImages.liniproduksi,
+    image: factoryImages.productionLineArea,
     icon: "lucide:factory",
     layout: "square",
   },
   {
     label: "Area Pengemasan",
-    image: factoryImages.areapengemasan,
+    image: factoryImages.packaging,
     icon: "lucide:package",
     layout: "square",
   },
   {
     label: "Ruang Sampling",
-    image: factoryImages.ruangsampling,
+    image: factoryImages.sampling,
     icon: "lucide:beaker",
     layout: "square",
   },
   {
     label: "Gudang Bahan Baku",
-    image: factoryImages.gudangbahanbaku,
+    image: factoryImages.warehouse,
     icon: "lucide:warehouse",
     layout: "wide",
   },
 ] as const;
 
-export const factoryScopeRooms = [
-  { label: "Lab R&D", image: factoryImages.laboratium },
-  { label: "Ruang Pengemasan", image: factoryImages.areapengemasan },
-  { label: "Ruang Quality Control", image: factoryImages.ruangqc },
-  { label: "Gudang Bahan Baku & Kemasan", image: factoryImages.gudangbahanbaku },
-  { label: "Gudang Produk Jadi", image: factoryImages.productionLine },
-  { label: "Ruang Timbang", image: factoryImages.ruangsampling },
-  { label: "Ruang Antar Barang", image: factoryImages.productionLine },
-  { label: "Ruang Mixing & Filling Serbuk", image: factoryImages.formulasiLab },
-  {
-    label: "Ruang Mixing & Filling Cairan, Setengah Padat & Padat",
-    image: factoryImages.productionLine,
-  },
-  {
-    label: "Ruang Mixing & Filling Cairan Setengah Padat",
-    image: factoryImages.formulasiLab,
-  },
-  { label: "Ruang Kantor", image: companyImages.office },
-  { label: "Ruang Ekstrak", image: factoryImages.labResearch },
-  { label: "Ruang WIP", image: factoryImages.samplingRoom },
-  { label: "Ruang Ganti Laki-Laki", image: companyImages.team },
-  { label: "Ruang Ganti Perempuan", image: companyImages.team },
-] as const;
-
 export const visionMission = {
   vision:
-    "Menjadi produssen kosmetik premium dengan berlandaskan prinsip prinsip kelimuan dan semangat membantu",
+    "Menjadi produsen kosmetik premium dengan berlandaskan prinsip keilmuan dan semangat membantu",
   missions: [
     "Melakukan R&D yang berkelanjutan",
-    "Penggunaan bahan baku yang bertanggungjawab",
-    "Proses produksi sesuai CPKB",
-    "Pembagian kesejahteraan yang berkeadilan diantara stakholder",
+    "Penggunaan bahan baku yang bertanggung jawab",
+    "Mendukung penerapan CPKB dalam produksi",
+    "Pembagian kesejahteraan yang berkeadilan di antara pemangku kepentingan",
   ],
 };
 
@@ -95,7 +65,7 @@ export const coreValues = [
   {
     title: "Quality",
     icon: "lucide:sparkles",
-    desc: "Setiap produk melalui quality control ketat — tidak ada kompromi terhadap kualitas.",
+    desc: "Menjaga kualitas melalui pemeriksaan sesuai spesifikasi produk yang disepakati.",
   },
   {
     title: "Partnership",
@@ -104,13 +74,7 @@ export const coreValues = [
   },
 ];
 
-export const ourStory = {
-  badge: "Our Story",
-  title: "Hadir untuk Membantu Brand Owner",
-  paragraphs: [
-    "Kami hadir untuk membantu para pemilik brand yang ingin membuat produk skincare tanpa harus memiliki pabrik sendiri. Dengan layanan maklon profesional, setiap ide produk dapat diwujudkan dari konsep hingga siap jual.",
-    "Berawal dari keprihatinan melihat banyak brand lokal kesulitan menemukan partner produksi yang tepat, kami membangun sistem maklon yang transparan, terpercaya, dan berkualitas. Kini, kami telah membantu puluhan brand mewujudkan produk impian mereka.",
-    "Dari konsultasi awal hingga produk sampai di tangan customer, kami dampingi setiap langkahnya. Tim R&D, produksi, dan legalitas kami siap mendukung Anda.",
-  ],
-  image: companyImages.labTeam,
-};
+export const ourStory = [
+  `${siteConfig.name} membantu pemilik merek mengembangkan produk skincare dan kosmetik, mulai dari konsep dan formulasi hingga produksi dan pengemasan.`,
+  `Pabrik di Indramayu dimiliki oleh ${siteConfig.factoryOwnership}. Konsultasikan jenis produk, pilihan bahan, dan desain kemasan yang sesuai dengan kebutuhan merek Anda.`,
+];

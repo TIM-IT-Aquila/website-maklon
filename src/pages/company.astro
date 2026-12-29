@@ -1,185 +1,114 @@
 ---
+import { Image } from "astro:assets";
 import MainLayout from "../layouts/MainLayout.astro";
+import PageHero from "../components/ui/PageHero.astro";
 import Container from "../components/ui/Container.astro";
 import Icon from "../components/ui/Icon.astro";
 import SectionHeader from "../components/ui/SectionHeader.astro";
 import WAButton from "../components/ui/WAButton.astro";
-import {
-  companyMetrics,
-  coreValues,
-  facilityGalleryItems,
-  ourStory,
-  visionMission,
-} from "../data/company";
-import { factoryImages, companyImages } from "../data/images";
-import { siteConfig } from "../data/site";
+import { coreValues, ourStory, visionMission } from "../data/company";
+import { factoryImages } from "../data/images";
+import FacilityGallery from "../components/sections/FacilityGallery.astro";
 ---
 
 <MainLayout
-  title="Tentang Perusahaan | Magna"
-  description="Mengenal lebih dekat Magna — mitra maklon skincare terpercaya di Indonesia dengan fasilitas berstandar CPKB."
+  socialImage="packaging"
+  title="Tentang Perusahaan"
+  description="Kenali tim maklon skincare, visi, misi, dan fasilitas pengembangan produk kami."
 >
-  <main data-company class="overflow-x-hidden">
-    <!-- ================================================================== -->
-    <!-- 1. HERO COMPANY — Full-width image, premium overlay                 -->
-    <!-- ================================================================== -->
-    <section class="relative flex h-[65vh] min-h-[520px] items-center">
-      <!-- Background -->
-      <div class="absolute inset-0 z-0">
-        <img
-          src={factoryImages.productionLine}
-          alt="Magna Facility"
-          class="h-full w-full object-cover"
-          loading="eager"
-        />
-        <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/65"></div>
+  <main id="konten" tabindex="-1" data-reveal class="overflow-x-hidden">
+    <PageHero
+      image={factoryImages.productionLine}
+      alt="Area produksi skincare"
+      titleMain="Mitra Maklon"
+      titleAccent="Skincare"
+    >
+      <p slot="description" class="mt-3 max-w-lg text-sm leading-relaxed text-white md:text-base">
+        Konsultasikan formulasi, produksi, dan persiapan dokumen untuk produk skincare Anda.
+      </p>
+      <div class="mt-7">
+        <WAButton variant="white" class="shadow-xl shadow-black/20" />
       </div>
+    </PageHero>
 
-      <!-- Content -->
-      <Container class="relative z-10 w-full">
-        <div class="max-w-2xl">
-          <h1
-            class="reveal-up text-3xl font-black leading-[1.06] text-white md:text-4xl lg:text-5xl xl:text-6xl"
-          >
-            Mitra Maklon<br />
-            <span
-              class="bg-gradient-to-r from-emerald-300 via-green-200 to-white bg-clip-text text-transparent"
-            >
-              Skincare
-            </span>
-          </h1>
-
-          <p class="reveal-up mt-3 max-w-lg text-sm leading-relaxed text-white/55 md:text-base">
-            Dari formulasi, produksi, legalitas BPOM & Halal, hingga produk siap jual 
-            <span class="font-semibold text-white/75"> kami dampingi penuh </span>.
-          </p>
-
-          <div class="reveal-up mt-7 flex flex-wrap items-center gap-3">
-            <WAButton
-              text="Konsultasi Gratis"
-              message="Halo, saya ingin konsultasi maklon skincare."
-              variant="white"
-              class="rounded-xl shadow-xl shadow-black/20"
-            />
-          </div>
-        </div>
-      </Container>
-    </section>
-
-    <!-- ================================================================== -->
-    <!-- 2. ABOUT COMPANY — Split layout: text + image + metrics             -->
-    <!-- ================================================================== -->
     <section class="bg-base-100 py-16 md:py-20">
       <Container>
         <div class="flex flex-col items-center gap-8 lg:flex-row lg:gap-14">
-          <!-- LEFT: Image -->
           <div class="reveal-up w-full lg:w-[45%]">
-            <img
-              src={companyImages.labTeam}
-              alt="Logo Magna"
+            <Image
+              widths={[360, 640, 960]}
+              sizes="(min-width: 64rem) 50vw, 100vw"
+              src={factoryImages.labResearch}
+              alt="Ilustrasi laboratorium formulasi"
               class="w-full object-contain p-12"
               loading="lazy"
             />
           </div>
 
-          <!-- RIGHT: Text -->
           <div class="lg:w-[55%]">
             <SectionHeader label="Tentang Kami" align="left">
-              <span slot="title"
-                >Hadir untuk Membantu <span class="text-primary">Brand Owner</span></span
-              >
+              <span slot="title">
+                Hadir untuk Membantu <span class="text-ink">Brand Owner</span>
+              </span>
             </SectionHeader>
 
-            <p class="reveal-up mt-5 text-base leading-relaxed text-base-content/50 md:text-lg">
-              {ourStory.paragraphs[0]}
-            </p>
-            <p class="reveal-up mt-4 text-base leading-relaxed text-base-content/50 md:text-lg">
-              {ourStory.paragraphs[1]}
-            </p>
-            <p class="reveal-up mt-4 text-base leading-relaxed text-base-content/50 md:text-lg">
-              {ourStory.paragraphs[2]}
-            </p>
-
-            <!-- Inline metrics -->
-            <div class="reveal-up mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {
-                companyMetrics.map((m) => (
-                  <div class="rounded-2xl border border-base-200/60 bg-base-200/30 p-4 text-center transition-all duration-300 hover:border-primary/15 hover:bg-primary/[0.03]">
-                    <span class="text-2xl font-black text-primary">{m.value}</span>
-                    <p class="mt-1 text-[11px] font-medium text-base-content/40">{m.label}</p>
-                  </div>
-                ))
-              }
-            </div>
+            {ourStory.map((paragraph) => (
+              <p class="reveal-up mt-4 text-base leading-relaxed text-base-content/75 md:text-lg">
+                {paragraph}
+              </p>
+            ))}
           </div>
         </div>
       </Container>
     </section>
 
-    <!-- ================================================================== -->
-    <!-- 3. VISION · MISSION                                                   -->
-    <!-- ================================================================== -->
     <section class="bg-base-200/40 py-16 md:py-20">
       <Container>
         <SectionHeader label="Visi & Misi">
-          <span slot="title">Arah dan <span class="text-primary">Komitmen</span> Kami</span>
+          <span slot="title">
+            Arah dan <span class="text-ink">Komitmen</span> Kami
+          </span>
         </SectionHeader>
 
         <div class="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-14">
-          <!-- Vision -->
-          <div
-            class="reveal-up group origin-center p-2 transition-transform duration-500 ease-out hover:scale-[1.04] md:p-4"
-          >
+          <div class="reveal-up group origin-center p-2 transition-transform duration-500 ease-out hover:scale-[1.04] md:p-4">
             <div class="flex items-start gap-5">
-              <div
-                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/8 text-primary transition-all duration-500 group-hover:bg-primary group-hover:text-white"
-              >
+              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/8 text-ink transition-all duration-500 group-hover:bg-ink group-hover:text-white">
                 <Icon
                   name="lucide:eye"
                   class="h-6 w-6 transition-transform duration-500 group-hover:scale-110"
                 />
               </div>
               <div>
-                <span class="text-[10px] font-bold tracking-[0.2em] text-primary/40 uppercase"
-                  >Visi</span
-                >
+                <span class="text-[10px] font-bold tracking-[0.2em] text-ink uppercase">Visi</span>
                 <h3 class="mt-1 text-xl font-bold">Arah Kami</h3>
-                <p class="mt-3 text-base leading-relaxed text-base-content/55 italic">
+                <p class="mt-3 text-base leading-relaxed text-base-content/75 italic">
                   "{visionMission.vision}"
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Mission -->
-          <div
-            class="reveal-up group origin-center p-2 transition-transform duration-500 ease-out hover:scale-[1.04] md:p-4"
-          >
+          <div class="reveal-up group origin-center p-2 transition-transform duration-500 ease-out hover:scale-[1.04] md:p-4">
             <div class="flex items-start gap-5">
-              <div
-                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/8 text-primary transition-all duration-500 group-hover:bg-primary group-hover:text-white"
-              >
+              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/8 text-ink transition-all duration-500 group-hover:bg-ink group-hover:text-white">
                 <Icon
                   name="lucide:target"
                   class="h-6 w-6 transition-transform duration-500 group-hover:scale-110"
                 />
               </div>
               <div>
-                <span class="text-[10px] font-bold tracking-[0.2em] text-primary/40 uppercase"
-                  >Misi</span
-                >
+                <span class="text-[10px] font-bold tracking-[0.2em] text-ink uppercase">Misi</span>
                 <h3 class="mt-1 text-xl font-bold">Komitmen Kami</h3>
                 <ul class="mt-3 space-y-2.5">
-                  {
-                    visionMission.missions.map((m: string, i: number) => (
-                      <li class="flex items-start gap-3">
-                        <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary">
-                          {i + 1}
-                        </span>
-                        <span class="text-sm leading-relaxed text-base-content/55">{m}</span>
-                      </li>
-                    ))
-                  }
+                  {visionMission.missions.map((m: string, i: number) => (
+                    <li class="flex items-start gap-3">
+                      <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-ink">
+                        {i + 1}
+                      </span>
+                      <span class="text-sm leading-relaxed text-base-content/75">{m}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -188,130 +117,42 @@ import { siteConfig } from "../data/site";
       </Container>
     </section>
 
-    <!-- ================================================================== -->
-    <!-- 4. CORE VALUES — Full-width green band                              -->
-    <!-- ================================================================== -->
-    <section class="relative overflow-hidden bg-primary py-16 md:py-24">
-      <div
-        class="pointer-events-none absolute inset-0 opacity-[0.04]"
-        style="background-image: radial-gradient(circle at 25% 25%, white 1px, transparent 1px); background-size: 30px 30px;"
-      >
-      </div>
-      <div
-        class="pointer-events-none absolute -left-32 -top-32 h-[500px] w-[500px] rounded-full bg-white/5 blur-3xl"
-      >
-      </div>
-      <div
-        class="pointer-events-none absolute -bottom-32 -right-32 h-[500px] w-[500px] rounded-full bg-white/5 blur-3xl"
-      >
-      </div>
+    <section class="relative overflow-hidden bg-ink py-16 md:py-24">
+      <div class="dot-pattern pointer-events-none absolute inset-0 opacity-[0.04]"></div>
+      <div class="pointer-events-none absolute -left-32 -top-32 h-[500px] w-[500px] rounded-full bg-white/5 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-32 -right-32 h-[500px] w-[500px] rounded-full bg-white/5 blur-3xl"></div>
 
       <Container class="relative">
         <SectionHeader label="Nilai Kami" tone="light">
-          <span slot="title">Prinsip yang <span class="text-emerald-200">Kami Pegang</span></span>
+          <span slot="title">
+            Prinsip yang <span class="text-emerald-200">Kami Pegang</span>
+          </span>
         </SectionHeader>
 
         <div class="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {
-            coreValues.map((val) => (
-              <article class="flex flex-col items-center rounded-2xl border border-white/15 bg-white/10 p-7 text-center backdrop-blur-sm">
-                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-white">
-                  <Icon name={val.icon} class="h-6 w-6" />
-                </div>
-                <h3 class="mt-4 text-base font-bold text-white">{val.title}</h3>
-                <p class="mt-2 text-xs leading-relaxed text-white/50">{val.desc}</p>
-              </article>
-            ))
-          }
-        </div>
-      </Container>
-    </section>
-
-    <!-- ================================================================== -->
-    <!-- 5. FACILITIES — Bento gallery (sama seperti home)                   -->
-    <!-- ================================================================== -->
-    <section class="bg-base-200/40 py-16 md:py-20">
-      <Container>
-        <SectionHeader label="Fasilitas">
-          <span slot="title">Ruang Lingkup <span class="text-primary">Pabrik</span></span>
-        </SectionHeader>
-
-        <div class="mx-auto mt-12 grid max-w-6xl grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
-          {facilityGalleryItems.map((item) => (
-            <div
-              class:list={[
-                "reveal-up group overflow-hidden rounded-2xl border border-base-200/70 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/15 hover:shadow-md",
-                item.layout === "featured" && "col-span-2",
-                item.layout === "wide" && "col-span-2",
-              ]}
-            >
-              <div
-                class:list={[
-                  "relative overflow-hidden",
-                  item.layout === "featured" && "aspect-[16/10] lg:aspect-[2/1]",
-                  item.layout === "square" && "aspect-square",
-                  item.layout === "wide" && "aspect-[16/10] lg:aspect-[2/1]",
-                ]}
-              >
-                <img
-                  src={item.image}
-                  alt={item.label}
-                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
-                <div class="absolute bottom-0 left-0 right-0 flex items-center gap-3 p-4">
-                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-sm transition-colors duration-300 group-hover:bg-primary">
-                    <Icon name={item.icon} class="h-4 w-4" />
-                  </div>
-                  <h3 class="text-sm font-bold text-white">{item.label}</h3>
-                </div>
+          {coreValues.map((val) => (
+            <article class="flex flex-col items-center rounded-2xl border border-white/15 bg-white/10 p-7 text-center backdrop-blur-sm">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-white">
+                <Icon name={val.icon} class="h-6 w-6" />
               </div>
-            </div>
+              <h3 class="mt-4 text-base font-bold text-white">{val.title}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-white">{val.desc}</p>
+            </article>
           ))}
         </div>
       </Container>
     </section>
 
-    <!-- ================================================================== -->
-    <!-- 6. CONTACT — Full-width green band dengan CTA                       -->
-    <!-- ================================================================== -->
-    
+    <section class="bg-base-200/40 py-16 md:py-20">
+      <Container>
+        <SectionHeader label="Ilustrasi Fasilitas">
+          <span slot="title">
+            Area <span class="text-ink">Pabrik</span>
+          </span>
+        </SectionHeader>
+
+        <FacilityGallery />
+      </Container>
+    </section>
   </main>
 </MainLayout>
-
-<style is:global>
-  .reveal-up {
-    will-change: transform, opacity;
-  }
-
-  .facility-track {
-    animation: facility-scroll 45s linear infinite;
-  }
-
-  @keyframes facility-scroll {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .facility-track {
-      animation: none;
-    }
-  }
-</style>
-
-<script>
-  import { observeReveal } from "../scripts/reveal";
-
-  const companyRoot = document.querySelector<HTMLElement>("[data-company]")!;
-
-  observeReveal(companyRoot.querySelectorAll<HTMLElement>(".reveal-up"), {
-    delay: (index) => index * 50,
-    duration: 600,
-    rootMargin: "0px 0px -40px 0px",
-    threshold: 0.1,
-    translateY: "24px",
-  });
-</script>

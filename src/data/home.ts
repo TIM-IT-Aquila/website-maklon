@@ -1,40 +1,30 @@
-import { heroImages } from "./images";
+import { factoryImages } from "./images";
 
 export const homeHeroSlides = [
   {
-    image: heroImages.laboratium,
-    titleMain: "Laboratorium Modern",
-    titleAccent: "untuk Formulasi Presisi",
-    description:
-      "Teknologi riset terkini dan tim ahli R&D siap mengembangkan formula unik untuk brand kecantikan Anda.",
+    image: factoryImages.laboratory,
+    titleMain: "Rancang Formula",
+    titleAccent: "untuk Merek Anda",
+    description: "Diskusikan bahan aktif, tekstur, dan aroma yang Anda inginkan.",
   },
   {
-    image: heroImages.ruangqc,
-    titleMain: "Produksi Berkualitas",
-    titleAccent: "Standar CPKB & GMP",
+    image: factoryImages.qualityControl,
+    titleMain: "Produksi Skincare",
+    titleAccent: "dari Konsep hingga Kemasan",
     description:
-      "Setiap tahap produksi diawasi ketat agar produk skincare premium Anda aman, konsisten, dan siap dipasarkan.",
+      "Tentukan spesifikasi produk dan kemasan, lalu bahas proses pemeriksaan mutu sebelum pengiriman.",
   },
   {
-    image: heroImages.liniproduksi,
-    titleMain: "Siap Dikemas & Kirim",
-    titleAccent: "Langsung Distribusi",
-    description:
-      "Produk jadi dengan kemasan rapi dan legal siap dikirim ke seluruh Indonesia tanpa repot urusan logistik.",
+    image: factoryImages.productionLineArea,
+    titleMain: "Pengemasan",
+    titleAccent: "dan Pengiriman",
+    description: "Rencanakan pengemasan dan pengiriman sesuai jumlah pesanan dan lokasi tujuan.",
   },
   {
-    image: heroImages.gudangbahanbaku,
+    image: factoryImages.warehouse,
     titleMain: "Riset & Inovasi",
-    titleAccent: "500+ Formula Siap Pakai",
+    titleAccent: "Pilihan Formula Skincare",
     description:
-      "Pilih dari ratusan formula teruji atau kustomisasi sesuai kebutuhan dari konsultasi hingga produk siap jual.",
+      "Bandingkan formula yang tersedia dengan pilihan pengembangan khusus untuk merek Anda.",
   },
-] as const;
-
-export const homeComparisonRows = [
-  { aspect: "Kepemilikan Pabrik", us: "Pabrik Milik Sendiri", them: "Sering pihak ketiga" },
-  { aspect: "Formulasi", us: "Custom 500+ Formula", them: "Terbatas / template" },
-  { aspect: "Legalitas", us: "BPOM + Halal + HKI", them: "Belum tentu lengkap" },
-  { aspect: "MOQ", us: "Fleksibel", them: "Cenderung tinggi" },
-  { aspect: "Pendampingan", us: "Konsultasi gratis", them: "Sering terbatas" },
 ] as const;

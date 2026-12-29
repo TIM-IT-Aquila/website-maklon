@@ -2,195 +2,103 @@
 import Container from "../components/ui/Container.astro";
 import FAQItem from "../components/ui/FAQItem.astro";
 import Icon from "../components/ui/Icon.astro";
-import ModalShell from "../components/ui/ModalShell.astro";
+import ConsultationDialog from "../components/ui/ConsultationDialog.astro";
 import PageHero from "../components/ui/PageHero.astro";
 import SectionHeader from "../components/ui/SectionHeader.astro";
 import { siteConfig } from "../data/site";
-import {
-  halalGuarantees,
-  halalFaqs,
-  halalWaMessage,
-  halalHero,
-  halalBadges,
-} from "../data/halal";
+import { halalTopics, halalFaqs, halalWaMessage, halalHero } from "../data/halal";
 import { createWhatsappLink } from "../lib/whatsapp";
 import MainLayout from "../layouts/MainLayout.astro";
-
-const defaultWaLink = createWhatsappLink(siteConfig.waNumber, halalWaMessage);
 ---
 
 <MainLayout
-  title="Sertifikasi Halal | Magna"
-  description="Jaminan produk skincare halal â€” bahan baku bersertifikat, fasilitas SJPH, dan pengurusan sertifikat BPJPH full service hingga terbit atas nama merek Anda."
+  socialImage="formulation"
+  title="Persiapan Sertifikasi Halal"
+  description="Konsultasi persiapan sertifikasi halal untuk skincare, dari bahan baku hingga dokumen pengajuan."
 >
-  <main class="overflow-hidden">
+  <main id="konten" tabindex="-1" class="overflow-hidden">
     <section
       id="halal-certification"
       class="overflow-hidden bg-gradient-to-b from-base-200/40 via-base-100 to-primary/5"
-      data-halal-section
+      data-consult-details
+      data-reveal
     >
       <PageHero
         image={halalHero.image}
         alt={halalHero.alt}
-        titleMain="Premium"
-        titleAccent="Islamic Beauty Tech"
+        titleMain="Persiapan Sertifikasi"
+        titleAccent="Halal"
       >
-        <div class="mt-6 flex flex-wrap gap-2">
-          {
-            halalBadges.map((badge) => (
-              <span class="badge badge-outline border-white/30 bg-white/10 text-white backdrop-blur-sm">
-                {badge}
-              </span>
-            ))
-          }
-        </div>
-        <p class="mt-5 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
-          Kami membantu produk skincare Anda bersertifikat halal BPJPH.
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-white md:text-lg">
+          Diskusikan persiapan pengajuan sertifikasi halal produk skincare Anda.
         </p>
       </PageHero>
 
-      <!-- Jaminan Halal -->
       <div class="bg-base-200/30 py-14 md:py-16">
         <Container>
-          <SectionHeader
-            label="Jaminan Halal"
-            title="3 Pilar Keamanan Produk Halal"
-          />
+          <SectionHeader label="Persiapan Halal" title="Tiga Topik untuk Konsultasi" />
 
           <div class="mt-10 grid gap-4 md:grid-cols-3">
-            {
-              halalGuarantees.map((item) => (
-                <button
-                  type="button"
-                  class="reveal-up group card border border-primary/10 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-md"
-                  data-halal-modal-trigger="guarantee"
-                  data-halal-modal-id={item.id}
-                >
-                  <div class="card-body gap-3 p-6">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                      <Icon name={item.icon} size={22} />
-                    </div>
-                    <h3 class="text-base font-bold text-base-content">{item.title}</h3>
-                    <p class="text-sm leading-relaxed text-base-content/55">{item.desc}</p>
-                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-primary opacity-0 transition-opacity group-hover:opacity-100">
-                      Lihat detail
-                      <Icon name="lucide:arrow-right" size={12} />
-                    </span>
-                  </div>
-                </button>
-              ))
-            }
+            {halalTopics.map((item) => (
+              <button
+                type="button"
+                class="reveal-up group card border border-primary/10 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-md"
+                disabled
+                aria-haspopup="dialog"
+                data-title={item.title}
+                data-detail={item.detail}
+                data-link={createWhatsappLink(
+                  siteConfig.whatsappNumber,
+                  `${halalWaMessage}\n\nTopik: ${item.title}`,
+                )}
+              >
+                <span class="card-body gap-3 p-6">
+                  <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-ink transition-colors group-hover:bg-ink group-hover:text-white">
+                    <Icon name={item.icon} size={22} />
+                  </span>
+                  <span class="block text-base font-bold text-base-content">{item.title}</span>
+                  <span class="block text-sm leading-relaxed text-base-content/75">
+                    {item.desc}
+                  </span>
+                  <span
+                    hidden
+                    data-detail-label
+                    class="inline-flex items-center gap-1 text-[11px] font-semibold text-ink"
+                  >
+                    Lihat detail
+                    <Icon name="lucide:arrow-right" size={12} />
+                  </span>
+                </span>
+              </button>
+            ))}
           </div>
         </Container>
       </div>
 
-      <!-- FAQ -->
       <div class="bg-base-200/30 py-14 md:py-16">
         <Container maxWidth="3xl">
           <SectionHeader label="FAQ">
-            <span slot="title">Pertanyaan <span class="text-primary">Umum Halal</span></span>
+            <span slot="title">
+              Pertanyaan <span class="text-ink">Umum Halal</span>
+            </span>
           </SectionHeader>
 
           <div class="mt-10 space-y-3">
-            {
-              halalFaqs.map((faq, index) => (
-                <FAQItem
-                  question={faq.q}
-                  answer={faq.a}
-                  index={index + 1}
-                  open={index === 0}
-                  tone="primary"
-                  class="reveal-up"
-                />
-              ))
-            }
+            {halalFaqs.map((faq, index) => (
+              <FAQItem
+                question={faq.q}
+                answer={faq.a}
+                index={index + 1}
+                open={index === 0}
+                tone="primary"
+                class="reveal-up"
+              />
+            ))}
           </div>
         </Container>
       </div>
 
-      <!-- Modal -->
-      <ModalShell boxClass="border border-primary/10" data-halal-modal>
-          <div class="rounded-t-3xl bg-gradient-to-br from-primary/10 via-white to-base-200/40 p-6">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div
-                  class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-white shadow-md"
-                >
-                  <Icon name="lucide:badge-check" size={20} />
-                </div>
-                <h3 class="text-lg font-black text-base-content" data-halal-modal-title>Detail</h3>
-              </div>
-              <form method="dialog">
-                <button type="submit" class="btn btn-sm btn-circle btn-ghost" aria-label="Tutup">
-                  <Icon name="lucide:x" size={16} />
-                </button>
-              </form>
-            </div>
-          </div>
-          <div class="space-y-4 p-6">
-            <p class="text-sm leading-relaxed text-base-content/65" data-halal-modal-desc></p>
-            <a
-              href={defaultWaLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-soft btn-primary btn-block rounded-xl"
-              data-halal-modal-wa
-            >
-              <Icon name="lucide:message-circle" size={16} />
-              Konsultasikan Produk Skincare Halal via WhatsApp
-            </a>
-          </div>
-      </ModalShell>
+      <ConsultationDialog />
     </section>
   </main>
 </MainLayout>
-
-<script>
-  import { halalGuarantees, halalWaMessage } from "../data/halal";
-  import { createHalalConsultMessage } from "../lib/halal";
-  import { createWhatsappLink } from "../lib/whatsapp";
-  import { observeReveal } from "../scripts/reveal";
-  import { siteConfig } from "../data/site";
-
-  function initHalalSection() {
-    const root = document.querySelector<HTMLElement>("[data-halal-section]");
-    if (!root) return;
-
-    const modal = root.querySelector<HTMLDialogElement>("[data-halal-modal]");
-    const modalTitle = root.querySelector<HTMLElement>("[data-halal-modal-title]");
-    const modalDesc = root.querySelector<HTMLElement>("[data-halal-modal-desc]");
-    const modalWa = root.querySelector<HTMLAnchorElement>("[data-halal-modal-wa]");
-
-    function openModal(id: string) {
-      if (!modal || !modalTitle || !modalDesc) return;
-
-      const item = halalGuarantees.find((guarantee) => guarantee.id === id);
-      if (!item) return;
-      modalTitle.textContent = item.title;
-      modalDesc.textContent = item.detail;
-      if (modalWa) {
-        modalWa.href = createWhatsappLink(
-          siteConfig.waNumber,
-          createHalalConsultMessage(halalWaMessage, item.title),
-        );
-      }
-
-      modal.showModal();
-    }
-
-    root.querySelectorAll<HTMLElement>("[data-halal-modal-trigger]").forEach((trigger) => {
-      trigger.addEventListener("click", () => {
-        const id = trigger.dataset.halalModalId ?? "";
-        openModal(id);
-      });
-    });
-
-    observeReveal(root.querySelectorAll<HTMLElement>(".reveal-up"), {
-      delay: (index) => (index % 8) * 50,
-      skipVisible: true,
-    });
-  }
-
-  initHalalSection();
-  document.addEventListener("astro:page-load", initHalalSection);
-</script>

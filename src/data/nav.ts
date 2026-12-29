@@ -1,74 +1,77 @@
-export interface NavDropdownItem {
-  label: string;
-  href: string;
-  description?: string;
-  icon?: string;
-}
+import { publishedSlugs } from "./publication";
+type NavItem =
+  | { label: string; href: string; children?: never; id?: never }
+  | {
+      id: "company" | "services";
+      label: string;
+      href?: never;
+      children: { label: string; href: string; description: string; icon: string }[];
+    };
 
-export interface NavItem {
-  id?: "company" | "services";
-  label: string;
-  href?: string;
-  children?: NavDropdownItem[];
-}
+export const serviceLinks = [
+  {
+    label: "OEM / ODM",
+    href: "/oem-odm/",
+    description: "Pilihan formula dan kemasan untuk merek Anda",
+    icon: "mdi:factory",
+  },
+  {
+    label: "R&D",
+    href: "/research-development/",
+    description: "Bahan dan kebutuhan uji formula",
+    icon: "mdi:flask",
+  },
+  {
+    label: "Merek & Dokumen",
+    href: "/paten-brand/",
+    description: "Konsultasi merek dan notifikasi BPOM",
+    icon: "mdi:file-certificate",
+  },
+  {
+    label: "Halal",
+    href: "/halal/",
+    description: "Persiapan sertifikasi halal produk",
+    icon: "mdi:check-circle",
+  },
+];
 
 export const navItems: NavItem[] = [
-  { label: "Home", href: "/" },
+  { label: "Beranda", href: "/" },
   {
     id: "company",
-    label: "About Us",
+    label: "Tentang Kami",
     children: [
       {
         label: "Perusahaan",
-        href: "/company",
+        href: "/company/",
         description: "Profil & visi misi perusahaan",
         icon: "mdi:office-building",
       },
       {
         label: "Sertifikasi",
-        href: "/certification",
+        href: "/certification/",
         description: "Sertifikasi & legalitas produk",
         icon: "mdi:check-decagram",
       },
       {
         label: "Alur Maklon",
-        href: "/outsourcing-flow",
+        href: "/outsourcing-flow/",
         description: "Tahapan proses maklon",
         icon: "mdi:sign-direction",
       },
-      
     ],
   },
   {
     id: "services",
-    label: "Services",
-    children: [
-      {
-        label: "OEM / ODM",
-        href: "/oem-odm",
-        description: "Jasa maklon skincare",
-        icon: "mdi:factory",
-      },
-      {
-        label: "R&D",
-        href: "/research-development",
-        description: "Research & product development",
-        icon: "mdi:flask",
-      },
-      {
-        label: "Merek & Paten",
-        href: "/paten-brand",
-        description: "Pendaftaran merek & HKI",
-        icon: "mdi:file-certificate",
-      },
-      {
-        label: "Halal",
-        href: "/halal",
-        description: "Sertifikasi halal produk",
-        icon: "mdi:check-circle",
-      },
-    ],
+    label: "Layanan",
+    children: serviceLinks,
   },
-  { label: "Products", href: "/products" },
-  { label: "Contact", href: "/contact"},
+  { label: "Produk", href: "/products/" },
+  { label: "Kontak", href: "/contact/" },
+];
+
+export const footerLinks = [
+  { label: "Layanan", href: "/services/" },
+  ...(publishedSlugs.length ? [{ label: "Blog", href: "/blog/" }] : []),
+  { label: "FAQ", href: "/faq/" },
 ];

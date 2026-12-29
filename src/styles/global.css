@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 @plugin "daisyui";
 
 @plugin "daisyui/theme" {
@@ -19,13 +19,14 @@
   --color-info: #6ba3c7;
   --color-success: #659287;
   --color-warning: #d4a853;
-  --color-error: #c76b6b;
+  --color-error: #a43838;
   --radius-selector: 1rem;
   --radius-field: 0.75rem;
   --radius-box: 1rem;
 }
 
 @theme {
+  --color-ink: #345e54;
   --color-primary: #659287;
   --color-secondary: #835f11;
   --color-brand-white: #ffffff;
@@ -34,22 +35,6 @@
   --font-heading: "Arsenal", sans-serif;
   --font-body: "Karla", sans-serif;
   --font-small: "Josefin Slab", serif;
-}
-
-:root {
-  --page-section-space: 3rem;
-}
-
-@media (min-width: 768px) {
-  :root {
-    --page-section-space: 4rem;
-  }
-}
-
-/* Ritme vertikal konsisten untuk section utama yang berurutan.
-   Hero dan section pembuka mempertahankan proporsi desainnya sendiri. */
-main > section + section {
-  padding-block: var(--page-section-space);
 }
 
 body {
@@ -69,52 +54,49 @@ h6 {
   font-family: var(--font-small), serif;
 }
 
-/* ===== CUSTOM ANIMATIONS ===== */
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.8s ease-out both;
-}
-
-.animate-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
-  background-size: 200% 100%;
-  animation: shimmer 2s ease-in-out infinite;
-}
-
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+:focus-visible {
+  outline: 3px solid #835f11;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@font-face {
+  font-family: "Arsenal";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/arsenal-latin-700-normal.woff2") format("woff2");
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.6s ease-out both;
+@font-face {
+  font-family: "Karla";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/karla-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Josefin Slab";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("/fonts/josefin-slab-latin-wght-normal.woff2") format("woff2");
+}
+
+.dot-pattern {
+  background-image: radial-gradient(circle, white 1px, transparent 1px);
+  background-size: 34px 34px;
 }
