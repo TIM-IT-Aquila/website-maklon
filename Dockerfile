@@ -17,7 +17,7 @@ RUN case "$SITE_ENV" in staging|production) ;; *) echo "Set SITE_ENV to staging 
          test ! -e dist/sitemap-index.xml && grep -q 'noindex' dist/index.html; \
        fi
 
-FROM nginx:1.31.8-alpine@sha256:fed7e14be83cbd2661a75cdc5b872d936cf155d46c327084d30b8df19ae88d72
+FROM nginx:1.31.8-alpine-slim@sha256:4c734d33ee731135dc9f2349914a34551c920f4451fca8bb05bf5880eb9079e8
 RUN rm /usr/share/nginx/html/*.html
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
